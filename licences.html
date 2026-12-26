@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- Who made the data and under which licence. Opens without a script. Keep it in step with scripts/sources.mjs and server/names.ts; tests/licences.test.ts checks part of that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoltMatch: Data and licences</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1b252d" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon-tab.svg" type="image/svg+xml" />
+  <style>
+    :root { --ink: #16202b; --muted: #55626f; --line: #cfd6dc; --paper: #f3f5f6; --route: #1b4b91; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #e6ebf0; --muted: #a3afba; --line: #37434e; --paper: #11181e; --route: #92bbf0; color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 12px 16px 32px; color: var(--ink); background: var(--paper); font: 15px/1.6 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; overflow-wrap: anywhere; }
+    section:not(:lang(zh)) { font-family: system-ui, sans-serif; }
+    a { color: var(--route); } :focus-visible { outline: 3px solid #6f9fe0; outline-offset: 1px; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; border-bottom: 1px solid var(--line); } nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; text-decoration: none; } nav a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+    h1 { margin: 18px 0 6px; font-size: 27px; line-height: 1.2; } h2 { margin: 24px 0 4px; font-size: 17px; line-height: 1.35; }
+    p { margin: 6px 0; } .lead { font-size: 16px; } .date { margin-top: 24px; color: var(--muted); } .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    ul { margin: 6px 0; padding-left: 20px; } li { margin: 3px 0; } dl { margin: 10px 0; } dt { font-weight: 600; } dd { margin: 0 0 10px; }
+    section:not([hidden]) ~ section { margin-top: 40px; border-top: 1px solid var(--line); } [hidden] { display: none; }
+    button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--route); background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="#zh-Hant" lang="zh-Hant">繁體中文</a>
+  <a href="#en" lang="en">English</a>
+  <a href="#fr" lang="fr">Français</a>
+  <a href="#nl" lang="nl">Nederlands</a>
+  <a href="#de" lang="de">Deutsch</a>
+</nav>
+<main>
+<section id="zh-Hant" lang="zh-Hant">
+  <h1>資料來源與授權</h1>
+  <p class="lead">VoltMatch 用了許多人公開的資料。這一頁列出資料是誰做的、依什麼授權使用，以及我們改了什麼。這些來源和 VoltMatch 沒有合作關係，也不為它背書。</p>
+  <h2>車款</h2>
+  <dl>
+    <dt>路測和大部分充電曲線</dt><dd><a href="https://www.youtube.com/@bjornnyland">Bjørn Nyland</a>：<a href="https://docs.google.com/spreadsheets/d/1hpXNhRxaIM06OBIKM8R1rOvYXlHgrWNpjWmK6Ra1zZ8/">充電曲線</a>和<a href="https://docs.google.com/spreadsheets/d/1V6ucyFGKWuSQzvI8lMzvvWJHrBS82echMVJH37kwgjE/">續航路測</a>。他<a href="https://www.youtube.com/watch?v=Lu5ViMvYLhU">在影片中說明</a>資料以 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> 釋出。我們減少了曲線的點數，也把部分曲線往公布的充電時間調整。</dd>
+    <dt>其他充電曲線</dt><dd><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/">ADAC</a>、<a href="https://www.fastnedcharging.com/en/brands-overview">Fastned</a>、<a href="https://p3-group.com/wp-content/uploads/2024/12/p3-charging-index-2024.pdf">P3 Charging Index 2024</a>。我們只取部分數值，有些是從圖上讀出的。</dd>
+    <dt>其他路測和車輛數據</dt><dd>少數路測來自 Auto Review、INSTADRIVER、fdrive.cz、Automobile Propre 和 Caradisiac。重量、功率等單項數據來自車廠、ADAC 和汽車媒體。</dd>
+  </dl>
+  <h2>地圖、路線和地名</h2>
+  <dl>
+    <dt>地圖、充電站、道路、隧道、服務區</dt><dd><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 貢獻者</a>，<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>。路線由 <a href="https://www.fossgis.de/">FOSSGIS</a> 的 OSRM 和 Valhalla 計算，地點搜尋用 <a href="https://photon.komoot.io/">Photon (komoot)</a>，兩者都使用 OpenStreetMap 資料。隧道讀取日期：2026-12-23。</dd>
+    <dt>備援地圖</dt><dd>© <a href="https://www.bkg.bund.de">BKG</a> (2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>。</dd>
+    <dt>最近的城鎮、法國市鎮名稱</dt><dd><a href="https://www.geonames.org">GeoNames</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，2026-12-24 讀取。我們只留下需要的城鎮。</dd>
+    <dt>比較圖片的海岸線和國界</dt><dd><a href="https://www.naturalearthdata.com/">Natural Earth</a>，公有領域。</dd>
+  </dl>
+  <h2>各國充電站、即時空位和價格</h2>
+  <p>清單和價格每天更新，讀取日期寫在下面的檔案裡。我們只留下 CCS 和 CHAdeMO 充電站，並經過挑選、簡化和四捨五入。</p>
+  <dl>
+    <dt>法國</dt><dd><a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve">transport.data.gouv.fr, Base Nationale des Points de Recharge (IRVE)</a>，<a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>。價格：<a href="https://www.data.gouv.fr/datasets/infrastructures-de-recharge-pour-vehicules-electriques-donnees-ouvertes">QualiCharge</a>，<a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>。</dd>
+    <dt>德國</dt><dd><a href="https://mobidata-bw.de/dataset/e-ladesaulen">MobiData BW</a>，<a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>。其中 EnBW AG 和 Eco-Movement 的資料是 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，其他營運商是 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>。</dd>
+    <dt>瑞士</dt><dd>瑞士聯邦能源局（SFOE），<a href="https://opendata.swiss/en/dataset/ladestationen-fuer-elektroautos">Charging points for electric cars</a>。必須註明來源；商業使用要先取得它的許可。VoltMatch 不營利。</dd>
+    <dt>荷蘭</dt><dd><a href="https://opendata.ndw.nu">NDW</a>，<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>。</dd>
+    <dt>比利時</dt><dd><a href="https://transportdata.be/en/dataset/mobiflow-public-charging-infrastructure-be">Mobiflow</a>，只用價格。資料依<a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj">歐盟規章 2023/1804</a> 第 20 條公開，沒有另外寫明授權。</dd>
+    <dt>瑞士法郎匯率</dt><dd>來源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">歐洲中央銀行</a>參考匯率。瑞士的歐元價格由我們換算。</dd>
+    <dt>其他價格和月費方案</dt><dd>由我們從營運商網頁逐筆查詢，少數來自媒體。</dd>
+  </dl>
+  <h2>過路費和假期</h2>
+  <dl>
+    <dt>過路費</dt><dd>Toll data from <a href="https://github.com/louis2038/OpenTollData">OpenTollData</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. 我們補上營運商和媒體公布的價格，2026-12-24 讀取。</dd>
+    <dt>法國學校假期</dt><dd>Ministère de l’Éducation nationale，<a href="https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/">Le calendrier scolaire</a>，<a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>，2026-12-24 讀取。只留下 A、B、C 區的假期。</dd>
+    <dt>常塞車的路段</dt><dd>Vlaams Verkeerscentrum（www.verkeerscentrum.be），<a href="https://www.verkeerscentrum.be/sites/default/files/2026-06/Jaarrapport_Verkeersindicatoren_snelwegen_2025.pdf">Jaarrapport verkeersindicatoren snelwegen 2025</a>，<a href="https://www.verkeerscentrum.be/algemene-voorwaarden">註明來源可非商業使用</a>；Rijkswaterstaat，<a href="https://zoek.officielebekendmakingen.nl/blg-1244252.pdf">Rapportage Rijkswegennet 2025</a>；法蘭德斯學校假期：<a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties">vlaanderen.be</a>。2026-12-25 讀取。只用自己的話寫出哪些路段常塞車，沒有放報告裡的數字、表格或地圖；路段的線條取自 OpenStreetMap。</dd>
+  </dl>
+  <h2>天氣和地形</h2>
+  <dl>
+    <dt>天氣、高度，以及備援的地點搜尋</dt><dd><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。我們換算成行程各段的數值。</dd>
+    <dt>備援天氣</dt><dd><a href="https://api.met.no/">Based on data from MET Norway</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。德國：Based on data from <a href="https://www.dwd.de">Deutscher Wetterdienst</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，經 <a href="https://brightsky.dev/">Bright Sky</a> 取得。兩者都經過換算。</dd>
+    <dt>備援地形</dt><dd>Produced using Copernicus data and information funded by the European Union - EU-DEM layers. © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich (<a href="https://creativecommons.org/licenses/by/3.0/at/deed.de">CC BY 3.0 AT</a>). SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">完整來源清單</a>。</dd>
+  </dl>
+  <h2>我們的檔案，以及資料怎麼合併</h2>
+  <p><a href="chargers.json">chargers.json</a>（地圖上的充電站）和 <a href="tolls.json">tolls.json</a>（過路費）以 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。<a href="names.json">names.json</a>（充電站地名）的各部分保留來源的授權。<a href="prices.json">prices.json</a>、<a href="places.json">places.json</a>、<a href="plugs-FR.json">plugs-FR.json</a> 和 <a href="plugs-CH.json">plugs-CH.json</a> 不含 OpenStreetMap 資料，依上面各國來源的條件使用。</p>
+  <p>你的瀏覽器用這些檔案合成畫面上的清單：先取地圖上的充電站，再加上只有營運商清單才有、至少 100 kW、開放給一般汽車，而且 400 公尺內地圖上沒有其他站的充電站。私人或公司充電樁的網路（例如 ecarup、Monta、ChargePoint）不加，因為不知道外人能不能用；150 公尺內，地圖標為不對外開放或不供汽車使用、且屬同一營運商或沒寫營運商的，也不加。地圖沒有可用名稱時，用營運商清單的地名，再不行就用最近的城鎮。價格來自營運商清單或我們自己整理的價格表；電壓和即時空位只來自營運商清單。清單依位置和營運商比對；清單有寫功率時，用它取代地圖上的功率。旁邊只有卡車專用樁的無名站會拿掉。</p>
+  <p>我們做的挑選和合併以 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供，瑞士部分除外，因為它的來源不允許未經許可的商業使用。EnBW、Eco-Movement 和 GeoNames 的內容仍是 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，使用時也要註明它們。</p>
+  <h2>軟體和字型</h2>
+  <p>地圖元件 <a href="https://leafletjs.com">Leaflet</a>（BSD 2-Clause）；車子的立體圖 <a href="https://threejs.org">three.js</a>（MIT），車形是我們自己畫的；字型 Barlow Semi Condensed 和 Noto Sans TC（SIL Open Font License 1.1）。<a href="licences.txt">授權全文</a>。</p>
+  <p>你的資料有錯或沒有正確註明？請寫信到 <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a>。</p>
+  <p class="date">本文日期：2026 年 12 月 25 日</p>
+  <p><a class="back" href="./">回到 VoltMatch</a></p>
+</section>
+<section id="en" lang="en">
+  <h1>Data and licences</h1>
+  <p class="lead">VoltMatch uses data that many others made. This page says who made it, under which licence we use it and what we changed. VoltMatch is not affiliated with any of these sources, and none of them endorses it.</p>
+  <h2>Cars</h2>
+  <dl>
+    <dt>Road tests and most charging curves</dt><dd><a href="https://www.youtube.com/@bjornnyland">Bjørn Nyland</a>: <a href="https://docs.google.com/spreadsheets/d/1hpXNhRxaIM06OBIKM8R1rOvYXlHgrWNpjWmK6Ra1zZ8/">charging curves</a> and <a href="https://docs.google.com/spreadsheets/d/1V6ucyFGKWuSQzvI8lMzvvWJHrBS82echMVJH37kwgjE/">range tests</a>. He released his data as <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, as he <a href="https://www.youtube.com/watch?v=Lu5ViMvYLhU">says in a video</a>. We kept fewer points of each curve and moved some curves towards the published charging time.</dd>
+    <dt>Other charging curves</dt><dd><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/">ADAC</a>, <a href="https://www.fastnedcharging.com/en/brands-overview">Fastned</a> and <a href="https://p3-group.com/wp-content/uploads/2024/12/p3-charging-index-2024.pdf">P3 Charging Index 2024</a>. We took only some of the values, partly read from graphs.</dd>
+    <dt>Other road tests and car figures</dt><dd>A few road tests come from Auto Review, INSTADRIVER, fdrive.cz, Automobile Propre and Caradisiac. Single figures such as weight and power come from the makers, ADAC and the motoring press.</dd>
+  </dl>
+  <h2>Map, routes and places</h2>
+  <dl>
+    <dt>Map, chargers, roads, tunnels, service areas</dt><dd><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Routes are worked out by OSRM and Valhalla of <a href="https://www.fossgis.de/">FOSSGIS</a>, places are found by <a href="https://photon.komoot.io/">Photon (komoot)</a>; both use OpenStreetMap data. Tunnels read on 23 December 2026.</dd>
+    <dt>Reserve map</dt><dd>© <a href="https://www.bkg.bund.de">BKG</a> (2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>.</dd>
+    <dt>Nearest towns and names of French municipalities</dt><dd><a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, read on 24 December 2026. We kept only the towns we need.</dd>
+    <dt>Coastlines and borders in the comparison picture</dt><dd><a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain.</dd>
+  </dl>
+  <h2>Chargers, live status and prices by country</h2>
+  <p>Lists and prices are renewed every day; the files below give the date. We keep CCS and CHAdeMO chargers only, and select, shorten and round the data.</p>
+  <dl>
+    <dt>France</dt><dd><a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve">transport.data.gouv.fr, Base Nationale des Points de Recharge (IRVE)</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>. Prices: <a href="https://www.data.gouv.fr/datasets/infrastructures-de-recharge-pour-vehicules-electriques-donnees-ouvertes">QualiCharge</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>.</dd>
+    <dt>Germany</dt><dd><a href="https://mobidata-bw.de/dataset/e-ladesaulen">MobiData BW</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. In it, data of EnBW AG and Eco-Movement under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, of other operators under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Switzerland</dt><dd>Swiss Federal Office of Energy SFOE, <a href="https://opendata.swiss/en/dataset/ladestationen-fuer-elektroautos">Charging points for electric cars</a>. The source must be named; commercial use needs its permission. VoltMatch is non-commercial.</dd>
+    <dt>Netherlands</dt><dd><a href="https://opendata.ndw.nu">NDW</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Belgium</dt><dd><a href="https://transportdata.be/en/dataset/mobiflow-public-charging-infrastructure-be">Mobiflow</a>, prices only. Published under article 20 of <a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj">Regulation (EU) 2023/1804</a>; no separate licence is stated.</dd>
+    <dt>Swiss franc</dt><dd>Source: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a>, reference rate. We convert the Swiss prices to euro with it.</dd>
+    <dt>Other prices and subscriptions</dt><dd>Looked up one by one on the operators’ pages, a few in the press.</dd>
+  </dl>
+  <h2>Tolls and holidays</h2>
+  <dl>
+    <dt>Tolls</dt><dd>Toll data from <a href="https://github.com/louis2038/OpenTollData">OpenTollData</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. We added prices published by the operators and in the press, read on 24 December 2026.</dd>
+    <dt>French school holidays</dt><dd>Ministère de l’Éducation nationale, <a href="https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/">Le calendrier scolaire</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>, read on 24 December 2026. Only the holidays of zones A, B and C are kept.</dd>
+    <dt>Stretches known for jams</dt><dd>Vlaams Verkeerscentrum (www.verkeerscentrum.be), <a href="https://www.verkeerscentrum.be/sites/default/files/2026-06/Jaarrapport_Verkeersindicatoren_snelwegen_2025.pdf">Jaarrapport verkeersindicatoren snelwegen 2025</a>, <a href="https://www.verkeerscentrum.be/algemene-voorwaarden">non-commercial use with the source named</a>; Rijkswaterstaat, <a href="https://zoek.officielebekendmakingen.nl/blg-1244252.pdf">Rapportage Rijkswegennet 2025</a>; Flemish school holidays: <a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties">vlaanderen.be</a>. Read on 25 December 2026. We only say in our own words which stretches are known for jams; no figure, table or map of the reports is shown. The lines of the stretches come from OpenStreetMap.</dd>
+  </dl>
+  <h2>Weather and heights</h2>
+  <dl>
+    <dt>Weather, heights and reserve place search</dt><dd><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We turn it into figures for each part of the trip.</dd>
+    <dt>Reserve weather</dt><dd><a href="https://api.met.no/">Based on data from MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. In Germany: Based on data from <a href="https://www.dwd.de">Deutscher Wetterdienst</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, through <a href="https://brightsky.dev/">Bright Sky</a>. Both are converted by us.</dd>
+    <dt>Reserve heights</dt><dd>Produced using Copernicus data and information funded by the European Union - EU-DEM layers. © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich (<a href="https://creativecommons.org/licenses/by/3.0/at/deed.de">CC BY 3.0 AT</a>). SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Full list of sources</a>.</dd>
+  </dl>
+  <h2>Our files, and how the data is joined</h2>
+  <p><a href="chargers.json">chargers.json</a> (chargers on the map) and <a href="tolls.json">tolls.json</a> (tolls) are offered under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. In <a href="names.json">names.json</a> (names of places) each part keeps the licence of its source. <a href="prices.json">prices.json</a>, <a href="places.json">places.json</a>, <a href="plugs-FR.json">plugs-FR.json</a> and <a href="plugs-CH.json">plugs-CH.json</a> hold no OpenStreetMap data and follow the conditions of the countries above.</p>
+  <p>Your browser makes the list on screen from these files. It takes the chargers on the map and adds those that only an operator’s list knows, if they give at least 100 kW, are open to cars and have nothing on the map within 400 metres. It does not add networks of private and company owners (such as ecarup, Monta and ChargePoint), as we do not know whether strangers may charge there, nor a charger within 150 metres of one that the map marks as closed to the public or to cars, if that one has the same operator or none. Where the map has no usable name, the operator’s list gives the place, or else the nearest town. Prices come from the operators’ lists or from our own price table; voltage and live status come only from the lists. The lists are matched by place and operator; where a list gives the power, it replaces the one on the map. Unnamed chargers beside posts for lorries only are left out.</p>
+  <p>Our own work of choosing and joining is offered under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, except for the Swiss part, as its source does not allow commercial use without permission. What comes from EnBW, Eco-Movement and GeoNames stays under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; name them too if you use it.</p>
+  <h2>Software and fonts</h2>
+  <p>Map library <a href="https://leafletjs.com">Leaflet</a> (BSD 2-Clause); the drawn car uses <a href="https://threejs.org">three.js</a> (MIT), the shapes are our own; fonts Barlow Semi Condensed and Noto Sans TC (SIL Open Font License 1.1). <a href="licences.txt">Full licence texts</a>.</p>
+  <p>Is your data shown wrongly or not credited properly? Write to <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a>.</p>
+  <p class="date">Date of this text: 25 December 2026</p>
+  <p><a class="back" href="./">Back to VoltMatch</a></p>
+</section>
+<section id="fr" lang="fr">
+  <h1>Données et licences</h1>
+  <p class="lead">VoltMatch utilise des données créées par beaucoup d’autres. Cette page dit qui les a créées, sous quelle licence nous les utilisons et ce que nous avons modifié. VoltMatch n’est affilié à aucune de ces sources, et aucune ne le cautionne.</p>
+  <h2>Voitures</h2>
+  <dl>
+    <dt>Essais routiers et la plupart des courbes de charge</dt><dd><a href="https://www.youtube.com/@bjornnyland">Bjørn Nyland</a> : <a href="https://docs.google.com/spreadsheets/d/1hpXNhRxaIM06OBIKM8R1rOvYXlHgrWNpjWmK6Ra1zZ8/">courbes de charge</a> et <a href="https://docs.google.com/spreadsheets/d/1V6ucyFGKWuSQzvI8lMzvvWJHrBS82echMVJH37kwgjE/">essais d’autonomie</a>. Il a publié ses données sous <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, comme il <a href="https://www.youtube.com/watch?v=Lu5ViMvYLhU">le dit dans une vidéo</a>. Nous avons gardé moins de points par courbe et rapproché certaines courbes du temps de charge publié.</dd>
+    <dt>Autres courbes de charge</dt><dd><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/">ADAC</a>, <a href="https://www.fastnedcharging.com/en/brands-overview">Fastned</a> et <a href="https://p3-group.com/wp-content/uploads/2024/12/p3-charging-index-2024.pdf">P3 Charging Index 2024</a>. Nous n’avons repris qu’une partie des valeurs, en partie lues sur des graphiques.</dd>
+    <dt>Autres essais et chiffres des voitures</dt><dd>Quelques essais viennent d’Auto Review, INSTADRIVER, fdrive.cz, Automobile Propre et Caradisiac. Les chiffres isolés, comme le poids et la puissance, viennent des constructeurs, de l’ADAC et de la presse automobile.</dd>
+  </dl>
+  <h2>Carte, itinéraires et lieux</h2>
+  <dl>
+    <dt>Carte, bornes, routes, tunnels, aires de service</dt><dd><a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Les itinéraires sont calculés par OSRM et Valhalla de <a href="https://www.fossgis.de/">FOSSGIS</a>, les lieux trouvés par <a href="https://photon.komoot.io/">Photon (komoot)</a> ; tous utilisent les données d’OpenStreetMap. Tunnels lus le 23 décembre 2026.</dd>
+    <dt>Carte de secours</dt><dd>© <a href="https://www.bkg.bund.de">BKG</a> (2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>.</dd>
+    <dt>Villes les plus proches et noms des communes françaises</dt><dd><a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, lu le 24 décembre 2026. Nous n’avons gardé que les villes utiles.</dd>
+    <dt>Côtes et frontières de l’image de comparaison</dt><dd><a href="https://www.naturalearthdata.com/">Natural Earth</a>, domaine public.</dd>
+  </dl>
+  <h2>Bornes, disponibilité et prix par pays</h2>
+  <p>Listes et prix sont renouvelés chaque jour ; les fichiers ci-dessous indiquent la date. Nous ne gardons que les bornes CCS et CHAdeMO, et nous trions, abrégeons et arrondissons les données.</p>
+  <dl>
+    <dt>France</dt><dd><a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve">transport.data.gouv.fr, Base Nationale des Points de Recharge (IRVE)</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>. Prix : <a href="https://www.data.gouv.fr/datasets/infrastructures-de-recharge-pour-vehicules-electriques-donnees-ouvertes">QualiCharge</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>.</dd>
+    <dt>Allemagne</dt><dd><a href="https://mobidata-bw.de/dataset/e-ladesaulen">MobiData BW</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Dont les données d’EnBW AG et d’Eco-Movement sous <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, celles des autres exploitants sous <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Suisse</dt><dd>Office fédéral de l’énergie OFEN, <a href="https://opendata.swiss/en/dataset/ladestationen-fuer-elektroautos">Charging points for electric cars</a>. La source doit être citée ; l’usage commercial exige son autorisation. VoltMatch est non commercial.</dd>
+    <dt>Pays-Bas</dt><dd><a href="https://opendata.ndw.nu">NDW</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Belgique</dt><dd><a href="https://transportdata.be/en/dataset/mobiflow-public-charging-infrastructure-be">Mobiflow</a>, prix seulement. Publié en vertu de l’article 20 du <a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj">règlement (UE) 2023/1804</a> ; aucune licence particulière n’est indiquée.</dd>
+    <dt>Franc suisse</dt><dd>Source : <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Banque centrale européenne</a>, cours de référence. Nous l’utilisons pour convertir les prix suisses en euros.</dd>
+    <dt>Autres prix et abonnements</dt><dd>Relevés un par un sur les pages des exploitants, quelques-uns dans la presse.</dd>
+  </dl>
+  <h2>Péages et vacances</h2>
+  <dl>
+    <dt>Péages</dt><dd>Toll data from <a href="https://github.com/louis2038/OpenTollData">OpenTollData</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Nous avons ajouté des prix publiés par les exploitants et la presse, lus le 24 décembre 2026.</dd>
+    <dt>Vacances scolaires françaises</dt><dd>Ministère de l’Éducation nationale, <a href="https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/">Le calendrier scolaire</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>, lu le 24 décembre 2026. Seules les vacances des zones A, B et C sont gardées.</dd>
+    <dt>Tronçons connus pour leurs bouchons</dt><dd>Vlaams Verkeerscentrum (www.verkeerscentrum.be), <a href="https://www.verkeerscentrum.be/sites/default/files/2026-06/Jaarrapport_Verkeersindicatoren_snelwegen_2025.pdf">Jaarrapport verkeersindicatoren snelwegen 2025</a>, <a href="https://www.verkeerscentrum.be/algemene-voorwaarden">usage non commercial avec mention de la source</a> ; Rijkswaterstaat, <a href="https://zoek.officielebekendmakingen.nl/blg-1244252.pdf">Rapportage Rijkswegennet 2025</a> ; vacances scolaires flamandes : <a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties">vlaanderen.be</a>. Lu le 25 décembre 2026. Nous disons seulement, avec nos propres mots, quels tronçons sont connus pour leurs bouchons ; aucun chiffre, tableau ou carte des rapports n’est repris. Le tracé des tronçons vient d’OpenStreetMap.</dd>
+  </dl>
+  <h2>Météo et altitudes</h2>
+  <dl>
+    <dt>Météo, altitudes et recherche de lieux de secours</dt><dd><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Nous en tirons des valeurs pour chaque partie du trajet.</dd>
+    <dt>Météo de secours</dt><dd><a href="https://api.met.no/">Based on data from MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. En Allemagne : Based on data from <a href="https://www.dwd.de">Deutscher Wetterdienst</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, par <a href="https://brightsky.dev/">Bright Sky</a>. Nous convertissons les deux.</dd>
+    <dt>Altitudes de secours</dt><dd>Produced using Copernicus data and information funded by the European Union - EU-DEM layers. © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich (<a href="https://creativecommons.org/licenses/by/3.0/at/deed.de">CC BY 3.0 AT</a>). SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Liste complète des sources</a>.</dd>
+  </dl>
+  <h2>Nos fichiers, et comment les données sont réunies</h2>
+  <p><a href="chargers.json">chargers.json</a> (bornes de la carte) et <a href="tolls.json">tolls.json</a> (péages) sont offerts sous <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Dans <a href="names.json">names.json</a> (noms de lieux), chaque partie garde la licence de sa source. <a href="prices.json">prices.json</a>, <a href="places.json">places.json</a>, <a href="plugs-FR.json">plugs-FR.json</a> et <a href="plugs-CH.json">plugs-CH.json</a> ne contiennent pas de données OpenStreetMap et suivent les conditions des pays ci-dessus.</p>
+  <p>Votre navigateur compose la liste affichée à partir de ces fichiers. Il prend les bornes de la carte et ajoute celles que seule la liste d’un exploitant connaît, si elles offrent au moins 100 kW, sont ouvertes aux voitures et n’ont rien sur la carte à moins de 400 mètres. Il n’ajoute pas les réseaux de propriétaires privés et d’entreprises (comme ecarup, Monta et ChargePoint), car nous ignorons si tout le monde peut y charger, ni une borne à moins de 150 mètres d’une autre que la carte indique comme fermée au public ou aux voitures, si celle-ci a le même exploitant ou aucun. Quand la carte n’a pas de nom utilisable, la liste de l’exploitant donne le lieu, sinon la ville la plus proche. Les prix viennent des listes des exploitants ou de notre propre tableau de prix ; tension et disponibilité viennent uniquement des listes. Celles-ci sont associées par lieu et par exploitant ; quand une liste donne la puissance, elle remplace celle de la carte. Les bornes sans nom à côté de postes réservés aux camions sont retirées.</p>
+  <p>Notre propre travail de choix et de réunion est offert sous <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, sauf la partie suisse, dont la source n’autorise pas l’usage commercial sans permission. Ce qui vient d’EnBW, d’Eco-Movement et de GeoNames reste sous <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ; citez-les aussi si vous l’utilisez.</p>
+  <h2>Logiciel et polices</h2>
+  <p>Bibliothèque de carte <a href="https://leafletjs.com">Leaflet</a> (BSD 2-Clause) ; dessin de la voiture avec <a href="https://threejs.org">three.js</a> (MIT), les formes sont de nous ; polices Barlow Semi Condensed et Noto Sans TC (SIL Open Font License 1.1). <a href="licences.txt">Textes complets des licences</a>.</p>
+  <p>Vos données sont mal citées ou inexactes ? Écrivez à <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a>.</p>
+  <p class="date">Date de ce texte : 25 décembre 2026</p>
+  <p><a class="back" href="./">Retour à VoltMatch</a></p>
+</section>
+<section id="nl" lang="nl">
+  <h1>Gegevens en licenties</h1>
+  <p class="lead">VoltMatch gebruikt gegevens die door veel anderen zijn gemaakt. Op deze pagina staat wie ze heeft gemaakt, onder welke licentie we ze gebruiken en wat we hebben gewijzigd. VoltMatch is met geen van deze bronnen verbonden en geen ervan beveelt het aan.</p>
+  <h2>Auto’s</h2>
+  <dl>
+    <dt>Wegtests en de meeste laadcurves</dt><dd><a href="https://www.youtube.com/@bjornnyland">Bjørn Nyland</a>: <a href="https://docs.google.com/spreadsheets/d/1hpXNhRxaIM06OBIKM8R1rOvYXlHgrWNpjWmK6Ra1zZ8/">laadcurves</a> en <a href="https://docs.google.com/spreadsheets/d/1V6ucyFGKWuSQzvI8lMzvvWJHrBS82echMVJH37kwgjE/">actieradiustests</a>. Hij heeft zijn gegevens vrijgegeven als <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, zoals hij <a href="https://www.youtube.com/watch?v=Lu5ViMvYLhU">in een video zegt</a>. We bewaarden minder punten per curve en schoven sommige curves naar de gepubliceerde laadtijd toe.</dd>
+    <dt>Andere laadcurves</dt><dd><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/">ADAC</a>, <a href="https://www.fastnedcharging.com/en/brands-overview">Fastned</a> en <a href="https://p3-group.com/wp-content/uploads/2024/12/p3-charging-index-2024.pdf">P3 Charging Index 2024</a>. We namen maar een deel van de waarden over, soms afgelezen uit grafieken.</dd>
+    <dt>Andere wegtests en autocijfers</dt><dd>Enkele wegtests komen van Auto Review, INSTADRIVER, fdrive.cz, Automobile Propre en Caradisiac. Losse cijfers zoals gewicht en vermogen komen van de fabrikanten, ADAC en de autopers.</dd>
+  </dl>
+  <h2>Kaart, routes en plaatsen</h2>
+  <dl>
+    <dt>Kaart, laders, wegen, tunnels, verzorgingsplaatsen</dt><dd><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bijdragers</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Routes worden berekend door OSRM en Valhalla van <a href="https://www.fossgis.de/">FOSSGIS</a>, plaatsen gevonden door <a href="https://photon.komoot.io/">Photon (komoot)</a>; beide gebruiken gegevens van OpenStreetMap. Tunnels gelezen op 23 december 2026.</dd>
+    <dt>Reservekaart</dt><dd>© <a href="https://www.bkg.bund.de">BKG</a> (2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>.</dd>
+    <dt>Dichtstbijzijnde plaatsen en namen van Franse gemeenten</dt><dd><a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gelezen op 24 december 2026. We bewaarden alleen de plaatsen die we nodig hebben.</dd>
+    <dt>Kusten en grenzen in de vergelijkingsafbeelding</dt><dd><a href="https://www.naturalearthdata.com/">Natural Earth</a>, publiek domein.</dd>
+  </dl>
+  <h2>Laders, bezetting en prijzen per land</h2>
+  <p>Lijsten en prijzen worden elke dag vernieuwd; de datum staat in de bestanden hieronder. We bewaren alleen CCS- en CHAdeMO-laders en selecteren, verkorten en ronden de gegevens af.</p>
+  <dl>
+    <dt>Frankrijk</dt><dd><a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve">transport.data.gouv.fr, Base Nationale des Points de Recharge (IRVE)</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>. Prijzen: <a href="https://www.data.gouv.fr/datasets/infrastructures-de-recharge-pour-vehicules-electriques-donnees-ouvertes">QualiCharge</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>.</dd>
+    <dt>Duitsland</dt><dd><a href="https://mobidata-bw.de/dataset/e-ladesaulen">MobiData BW</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Daarin gegevens van EnBW AG en Eco-Movement onder <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, van andere exploitanten onder <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Zwitserland</dt><dd>Zwitsers federaal bureau voor energie SFOE, <a href="https://opendata.swiss/en/dataset/ladestationen-fuer-elektroautos">Charging points for electric cars</a>. De bron moet worden vermeld; commercieel gebruik vereist toestemming. VoltMatch is niet-commercieel.</dd>
+    <dt>Nederland</dt><dd><a href="https://opendata.ndw.nu">NDW</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>België</dt><dd><a href="https://transportdata.be/en/dataset/mobiflow-public-charging-infrastructure-be">Mobiflow</a>, alleen prijzen. Gepubliceerd op grond van artikel 20 van <a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj">Verordening (EU) 2023/1804</a>; er staat geen aparte licentie bij.</dd>
+    <dt>Zwitserse frank</dt><dd>Bron: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Europese Centrale Bank</a>, referentiekoers. Daarmee rekenen we de Zwitserse prijzen om naar euro.</dd>
+    <dt>Andere prijzen en abonnementen</dt><dd>Een voor een opgezocht op de pagina’s van de exploitanten, enkele in de pers.</dd>
+  </dl>
+  <h2>Tol en vakanties</h2>
+  <dl>
+    <dt>Tol</dt><dd>Toll data from <a href="https://github.com/louis2038/OpenTollData">OpenTollData</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. We voegden prijzen toe van de beheerders en uit de pers, gelezen op 24 december 2026.</dd>
+    <dt>Franse schoolvakanties</dt><dd>Ministère de l’Éducation nationale, <a href="https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/">Le calendrier scolaire</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>, gelezen op 24 december 2026. Alleen de vakanties van de zones A, B en C zijn bewaard.</dd>
+    <dt>Wegvakken met veel files</dt><dd>Vlaams Verkeerscentrum (www.verkeerscentrum.be), <a href="https://www.verkeerscentrum.be/sites/default/files/2026-06/Jaarrapport_Verkeersindicatoren_snelwegen_2025.pdf">Jaarrapport verkeersindicatoren snelwegen 2025</a>, <a href="https://www.verkeerscentrum.be/algemene-voorwaarden">niet-commercieel gebruik met bronvermelding</a>; Rijkswaterstaat, <a href="https://zoek.officielebekendmakingen.nl/blg-1244252.pdf">Rapportage Rijkswegennet 2025</a>; Vlaamse schoolvakanties: <a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties">vlaanderen.be</a>. Gelezen op 25 december 2026. We zeggen alleen in eigen woorden op welke wegvakken vaak file staat; er is geen cijfer, tabel of kaart uit de rapporten overgenomen. De lijnen van de wegvakken komen uit OpenStreetMap.</dd>
+  </dl>
+  <h2>Weer en hoogtes</h2>
+  <dl>
+    <dt>Weer, hoogtes en reserve voor het zoeken van plaatsen</dt><dd><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rekenen ze om naar waarden voor elk deel van de rit.</dd>
+    <dt>Reserve voor het weer</dt><dd><a href="https://api.met.no/">Based on data from MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. In Duitsland: Based on data from <a href="https://www.dwd.de">Deutscher Wetterdienst</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via <a href="https://brightsky.dev/">Bright Sky</a>. Beide rekenen we om.</dd>
+    <dt>Reserve voor de hoogtes</dt><dd>Produced using Copernicus data and information funded by the European Union - EU-DEM layers. © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich (<a href="https://creativecommons.org/licenses/by/3.0/at/deed.de">CC BY 3.0 AT</a>). SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Volledige lijst van bronnen</a>.</dd>
+  </dl>
+  <h2>Onze bestanden, en hoe de gegevens zijn samengevoegd</h2>
+  <p><a href="chargers.json">chargers.json</a> (laders op de kaart) en <a href="tolls.json">tolls.json</a> (tol) worden aangeboden onder <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. In <a href="names.json">names.json</a> (plaatsnamen) houdt elk deel de licentie van zijn bron. <a href="prices.json">prices.json</a>, <a href="places.json">places.json</a>, <a href="plugs-FR.json">plugs-FR.json</a> en <a href="plugs-CH.json">plugs-CH.json</a> bevatten geen gegevens van OpenStreetMap en volgen de voorwaarden van de landen hierboven.</p>
+  <p>Je browser maakt de lijst op het scherm uit deze bestanden. Hij neemt de laders op de kaart en voegt laders toe die alleen in de lijst van een exploitant staan, als ze minstens 100 kW leveren, open zijn voor auto’s en er op de kaart niets binnen 400 meter staat. Netwerken van particuliere en zakelijke eigenaren (zoals ecarup, Monta en ChargePoint) voegt hij niet toe, omdat we niet weten of iedereen er mag laden. Ook niet: een lader binnen 150 meter van een lader die volgens de kaart niet open is voor publiek of auto’s, als die dezelfde of geen exploitant heeft. Heeft de kaart geen bruikbare naam, dan geeft de lijst van de exploitant de plaats, of anders de dichtstbijzijnde plaats. Prijzen komen uit de lijsten van de exploitanten of uit onze eigen prijstabel; spanning en bezetting komen alleen uit de lijsten. Die worden gekoppeld op plaats en exploitant; geeft een lijst het vermogen, dan vervangt dat het vermogen op de kaart. Laders zonder naam naast palen voor alleen vrachtwagens vallen weg.</p>
+  <p>Ons eigen werk van kiezen en samenvoegen wordt aangeboden onder <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, behalve het Zwitserse deel, omdat die bron geen commercieel gebruik zonder toestemming toestaat. Wat van EnBW, Eco-Movement en GeoNames komt, blijft onder <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; noem hen ook als je het gebruikt.</p>
+  <h2>Software en lettertypen</h2>
+  <p>Kaartbibliotheek <a href="https://leafletjs.com">Leaflet</a> (BSD 2-Clause); de getekende auto gebruikt <a href="https://threejs.org">three.js</a> (MIT), de vormen zijn van ons; lettertypen Barlow Semi Condensed en Noto Sans TC (SIL Open Font License 1.1). <a href="licences.txt">Volledige licentieteksten</a>.</p>
+  <p>Staan je gegevens er verkeerd of zonder juiste vermelding? Schrijf naar <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a>.</p>
+  <p class="date">Datum van deze tekst: 25 december 2026</p>
+  <p><a class="back" href="./">Terug naar VoltMatch</a></p>
+</section>
+<section id="de" lang="de">
+  <h1>Daten und Lizenzen</h1>
+  <p class="lead">VoltMatch nutzt Daten, die viele andere erstellt haben. Hier steht, von wem sie stammen, unter welcher Lizenz wir sie nutzen und was wir geändert haben. VoltMatch ist mit keiner dieser Quellen verbunden, und keine davon unterstützt es.</p>
+  <h2>Autos</h2>
+  <dl>
+    <dt>Straßentests und die meisten Ladekurven</dt><dd><a href="https://www.youtube.com/@bjornnyland">Bjørn Nyland</a>: <a href="https://docs.google.com/spreadsheets/d/1hpXNhRxaIM06OBIKM8R1rOvYXlHgrWNpjWmK6Ra1zZ8/">Ladekurven</a> und <a href="https://docs.google.com/spreadsheets/d/1V6ucyFGKWuSQzvI8lMzvvWJHrBS82echMVJH37kwgjE/">Reichweitentests</a>. Er hat seine Daten als <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> freigegeben, wie er <a href="https://www.youtube.com/watch?v=Lu5ViMvYLhU">in einem Video sagt</a>. Wir haben weniger Punkte je Kurve behalten und einige Kurven an die veröffentlichte Ladezeit angenähert.</dd>
+    <dt>Andere Ladekurven</dt><dd><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/">ADAC</a>, <a href="https://www.fastnedcharging.com/en/brands-overview">Fastned</a> und <a href="https://p3-group.com/wp-content/uploads/2024/12/p3-charging-index-2024.pdf">P3 Charging Index 2024</a>. Wir haben nur einen Teil der Werte übernommen, teils aus Diagrammen abgelesen.</dd>
+    <dt>Andere Straßentests und Fahrzeugdaten</dt><dd>Einige Straßentests stammen von Auto Review, INSTADRIVER, fdrive.cz, Automobile Propre und Caradisiac. Einzelwerte wie Gewicht und Leistung stammen von den Herstellern, vom ADAC und aus der Autopresse.</dd>
+  </dl>
+  <h2>Karte, Routen und Orte</h2>
+  <dl>
+    <dt>Karte, Ladestationen, Straßen, Tunnel, Raststätten</dt><dd><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Routen berechnen OSRM und Valhalla von <a href="https://www.fossgis.de/">FOSSGIS</a>, Orte findet <a href="https://photon.komoot.io/">Photon (komoot)</a>; beide nutzen Daten von OpenStreetMap. Tunnel gelesen am 23. Dezember 2026.</dd>
+    <dt>Ersatzkarte</dt><dd>© <a href="https://www.bkg.bund.de">BKG</a> (2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>.</dd>
+    <dt>Nächste Orte und Namen französischer Gemeinden</dt><dd><a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gelesen am 24. Dezember 2026. Wir haben nur die benötigten Orte behalten.</dd>
+    <dt>Küsten und Grenzen im Vergleichsbild</dt><dd><a href="https://www.naturalearthdata.com/">Natural Earth</a>, gemeinfrei.</dd>
+  </dl>
+  <h2>Ladestationen, Belegung und Preise nach Land</h2>
+  <p>Listen und Preise werden täglich erneuert; das Datum steht in den Dateien unten. Wir behalten nur CCS- und CHAdeMO-Lader und wählen aus, kürzen und runden.</p>
+  <dl>
+    <dt>Frankreich</dt><dd><a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve">transport.data.gouv.fr, Base Nationale des Points de Recharge (IRVE)</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>. Preise: <a href="https://www.data.gouv.fr/datasets/infrastructures-de-recharge-pour-vehicules-electriques-donnees-ouvertes">QualiCharge</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>.</dd>
+    <dt>Deutschland</dt><dd><a href="https://mobidata-bw.de/dataset/e-ladesaulen">MobiData BW</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Darin Daten von EnBW AG und Eco-Movement unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, von anderen Betreibern unter <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Schweiz</dt><dd>Bundesamt für Energie BFE, <a href="https://opendata.swiss/en/dataset/ladestationen-fuer-elektroautos">Charging points for electric cars</a>. Die Quelle muss genannt werden; kommerzielle Nutzung braucht seine Erlaubnis. VoltMatch ist nicht kommerziell.</dd>
+    <dt>Niederlande</dt><dd><a href="https://opendata.ndw.nu">NDW</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+    <dt>Belgien</dt><dd><a href="https://transportdata.be/en/dataset/mobiflow-public-charging-infrastructure-be">Mobiflow</a>, nur Preise. Veröffentlicht nach Artikel 20 der <a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj">Verordnung (EU) 2023/1804</a>; eine eigene Lizenz ist nicht angegeben.</dd>
+    <dt>Schweizer Franken</dt><dd>Quelle: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Europäische Zentralbank</a>, Referenzkurs. Damit rechnen wir die Schweizer Preise in Euro um.</dd>
+    <dt>Andere Preise und Abos</dt><dd>Einzeln auf den Seiten der Betreiber nachgesehen, einige in der Presse.</dd>
+  </dl>
+  <h2>Maut und Ferien</h2>
+  <dl>
+    <dt>Maut</dt><dd>Toll data from <a href="https://github.com/louis2038/OpenTollData">OpenTollData</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Wir haben Preise der Betreiber und aus der Presse ergänzt, gelesen am 24. Dezember 2026.</dd>
+    <dt>Französische Schulferien</dt><dd>Ministère de l’Éducation nationale, <a href="https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/">Le calendrier scolaire</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>, gelesen am 24. Dezember 2026. Nur die Ferien der Zonen A, B und C sind enthalten.</dd>
+    <dt>Abschnitte mit häufigem Stau</dt><dd>Vlaams Verkeerscentrum (www.verkeerscentrum.be), <a href="https://www.verkeerscentrum.be/sites/default/files/2026-06/Jaarrapport_Verkeersindicatoren_snelwegen_2025.pdf">Jaarrapport verkeersindicatoren snelwegen 2025</a>, <a href="https://www.verkeerscentrum.be/algemene-voorwaarden">nicht kommerzielle Nutzung mit Quellenangabe</a>; Rijkswaterstaat, <a href="https://zoek.officielebekendmakingen.nl/blg-1244252.pdf">Rapportage Rijkswegennet 2025</a>; flämische Schulferien: <a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties">vlaanderen.be</a>. Gelesen am 25. Dezember 2026. Wir sagen nur mit eigenen Worten, auf welchen Abschnitten oft Stau ist; keine Zahl, Tabelle oder Karte der Berichte ist übernommen. Die Linien der Abschnitte stammen aus OpenStreetMap.</dd>
+  </dl>
+  <h2>Wetter und Höhen</h2>
+  <dl>
+    <dt>Wetter, Höhen und Ersatz für die Ortssuche</dt><dd><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Wir berechnen daraus Werte für jeden Abschnitt der Fahrt.</dd>
+    <dt>Ersatz für das Wetter</dt><dd><a href="https://api.met.no/">Based on data from MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. In Deutschland: Based on data from <a href="https://www.dwd.de">Deutscher Wetterdienst</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, über <a href="https://brightsky.dev/">Bright Sky</a>. Beides rechnen wir um.</dd>
+    <dt>Ersatz für die Höhen</dt><dd>Produced using Copernicus data and information funded by the European Union - EU-DEM layers. © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich (<a href="https://creativecommons.org/licenses/by/3.0/at/deed.de">CC BY 3.0 AT</a>). SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Vollständige Liste der Quellen</a>.</dd>
+  </dl>
+  <h2>Unsere Dateien und wie die Daten verbunden sind</h2>
+  <p><a href="chargers.json">chargers.json</a> (Ladestationen der Karte) und <a href="tolls.json">tolls.json</a> (Maut) stehen unter <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. In <a href="names.json">names.json</a> (Ortsnamen) behält jeder Teil die Lizenz seiner Quelle. <a href="prices.json">prices.json</a>, <a href="places.json">places.json</a>, <a href="plugs-FR.json">plugs-FR.json</a> und <a href="plugs-CH.json">plugs-CH.json</a> enthalten keine Daten von OpenStreetMap und folgen den Bedingungen der Länder oben.</p>
+  <p>Dein Browser stellt die angezeigte Liste aus diesen Dateien zusammen. Er nimmt die Ladestationen der Karte und ergänzt solche, die nur die Liste eines Betreibers kennt, wenn sie mindestens 100 kW liefern, für Autos offen sind und auf der Karte im Umkreis von 400 Metern nichts steht. Netze privater und betrieblicher Eigentümer (etwa ecarup, Monta und ChargePoint) ergänzt er nicht, weil wir nicht wissen, ob dort jeder laden darf. Ebenso wenig eine Station im Umkreis von 150 Metern um eine, die laut Karte nicht für die Öffentlichkeit oder für Autos offen ist, wenn diese denselben oder keinen Betreiber hat. Hat die Karte keinen brauchbaren Namen, nennt die Liste des Betreibers den Ort, sonst gilt der nächste Ort. Preise kommen aus den Listen der Betreiber oder aus unserer eigenen Preistabelle; Spannung und Belegung kommen nur aus den Listen. Diese werden nach Ort und Betreiber zugeordnet; nennt eine Liste die Leistung, ersetzt sie die der Karte. Namenlose Stationen neben Säulen nur für Lkw entfallen.</p>
+  <p>Unsere eigene Arbeit des Auswählens und Verbindens steht unter <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, außer dem Schweizer Teil, dessen Quelle kommerzielle Nutzung nur mit Erlaubnis zulässt. Was von EnBW, Eco-Movement und GeoNames stammt, bleibt unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; nenne auch sie, wenn du es nutzt.</p>
+  <h2>Software und Schriften</h2>
+  <p>Kartenbibliothek <a href="https://leafletjs.com">Leaflet</a> (BSD 2-Clause); das gezeichnete Auto nutzt <a href="https://threejs.org">three.js</a> (MIT), die Formen sind von uns; Schriften Barlow Semi Condensed und Noto Sans TC (SIL Open Font License 1.1). <a href="licences.txt">Vollständige Lizenztexte</a>.</p>
+  <p>Sind deine Daten falsch oder nicht richtig genannt? Schreib an <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a>.</p>
+  <p class="date">Stand dieses Textes: 25. Dezember 2026</p>
+  <p><a class="back" href="./">Zurück zu VoltMatch</a></p>
+</section>
+</main>
+<script>
+  // Shows one language: the one in the address, else the one of the app, else the one of the browser. Without this script all five stand below each other.
+  (function () {
+    var all = [].slice.call(document.querySelectorAll('section')), links = [].slice.call(document.querySelectorAll('nav a'))
+    var codes = all.map(function (s) { return s.id })
+    function wanted() {
+      var saved = null
+      try { saved = localStorage.getItem('language') } catch (e) { /* storage is blocked */ }
+      var asked = [location.hash.slice(1), saved].concat([].slice.call(navigator.languages || []).map(function (l) { return /^zh/i.test(l) ? 'zh-Hant' : l.slice(0, 2).toLowerCase() }))
+      return asked.filter(function (l) { return codes.indexOf(l) >= 0 })[0] || 'en'
+    }
+    function show() {
+      var now = wanted()
+      all.forEach(function (s) { s.hidden = s.id !== now })
+      links.forEach(function (a) { if (a.hash === '#' + now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') })
+      document.documentElement.lang = now
+      document.title = 'VoltMatch: ' + document.getElementById(now).querySelector('h1').textContent
+      scrollTo(0, 0)
+    }
+    links.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.replace(a.hash) }) })
+    addEventListener('hashchange', show); addEventListener('load', function () { scrollTo(0, 0) })
+    show()
+  })()
+</script>
+</body>
+</html>

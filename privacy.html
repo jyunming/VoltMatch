@@ -1,0 +1,316 @@
+<!doctype html>
+<!-- One plain file in five languages: it opens without a script and without a connection. What it says must be true of the code; tests/privacy.test.ts checks part of that. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoltMatch: Privacy</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1b252d" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon-tab.svg" type="image/svg+xml" />
+  <style>
+    :root { --ink: #16202b; --muted: #55626f; --line: #cfd6dc; --paper: #f3f5f6; --route: #1b4b91; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #e6ebf0; --muted: #a3afba; --line: #37434e; --paper: #11181e; --route: #92bbf0; color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 12px 16px 32px; color: var(--ink); background: var(--paper); font: 15px/1.6 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; overflow-wrap: anywhere; }
+    section:not(:lang(zh)) { font-family: system-ui, sans-serif; }
+    a { color: var(--route); } :focus-visible { outline: 3px solid #6f9fe0; outline-offset: 1px; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; border-bottom: 1px solid var(--line); } nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; text-decoration: none; } nav a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+    h1 { margin: 18px 0 6px; font-size: 27px; line-height: 1.2; } h2 { margin: 24px 0 4px; font-size: 17px; line-height: 1.35; }
+    p { margin: 6px 0; } .lead { font-size: 16px; } .date { margin-top: 24px; color: var(--muted); } .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    ul { margin: 6px 0; padding-left: 20px; } li { margin: 3px 0; } dl { margin: 10px 0; } dt { font-weight: 600; } dd { margin: 0 0 10px; }
+    section:not([hidden]) ~ section { margin-top: 40px; border-top: 1px solid var(--line); } [hidden] { display: none; }
+    button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--route); background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="#zh-Hant" lang="zh-Hant">繁體中文</a>
+  <a href="#en" lang="en">English</a>
+  <a href="#fr" lang="fr">Français</a>
+  <a href="#nl" lang="nl">Nederlands</a>
+  <a href="#de" lang="de">Deutsch</a>
+</nav>
+<main>
+<section id="zh-Hant" lang="zh-Hant">
+  <h1>隱私說明</h1>
+  <p class="lead">不用帳號，沒有廣告，也不追蹤你，只計算 App 被使用幾次。你的行程存在自己的裝置上，除非你選擇傳送其中一趟，我們收不到。規劃路線時，你的瀏覽器會直接詢問其他服務，它們會看到你找的地點和路線。</p>
+  <h2>誰負責</h2>
+  <p>Forge Factory Studio，比利時的私人非商業專案。聯絡信箱：<a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a></p>
+  <h2>留在你裝置上的資料</h2>
+  <p>這些資料存在你的瀏覽器裡，只用來讓 App 運作：</p>
+  <ul>
+    <li>語言、車子、設定（包括約多久停一次、幾個人、帶多少行李、車外載什麼、避開或偏好的充電業者），以及你填的價格和方案</li>
+    <li>上次的起點、終點和途經地點，含座標</li>
+    <li>常用路線</li>
+    <li>行程紀錄：日期、地點、車款、氣溫、電量，以及你自己填的電耗和花費等；傳送過的行程還有送出的那一行。只有你點「開始行程」或「先記下」，或在充電站填了電量，才會開始記錄；隨時可以停止，7 天沒回答就刪除，填過電量的除外</li>
+    <li>最近一次的方案，以及沿途的天氣和地形高度</li>
+    <li>小記號，例如你關掉了安裝提示，或選了不要被計算</li>
+    <li>App 檔案的副本，讓你離線也能打開；裡面沒有你的資料</li>
+  </ul>
+  <p>要清除：打開「準不準・我的資料」，按「全部刪除」，再按一次確認。App 檔案的副本，以及「不要計算我」的選擇會留著，在瀏覽器裡清除這個網站的資料就能移除。你自己下載的備份檔，以及分享出去的連結、傳出或存下的圖片，不會跟著刪除。</p>
+  <h2>瀏覽器會問哪些服務</h2>
+  <p>下面每個服務都會看到你的 IP 位址和一般的瀏覽器資訊，和你開任何網站一樣，也可能看到請求來自 VoltMatch。它們依自己的規定保存紀錄，名稱連到各自的隱私說明。「備援」只在前一個服務沒有回應時才會用到。</p>
+  <dl>
+    <dt>找地點</dt><dd><a href="https://www.komoot.com/privacy">Photon（komoot，德國）</a>：你在地點欄輸入的文字，從第三個字元起邊打邊送，有時也包含介面語言。備援：Open-Meteo。</dd>
+    <dt>路線</dt><dd><a href="https://www.fossgis.de/datenschutzerklärung">FOSSGIS（德國）的路線伺服器</a>，用 OSRM，備援是 Valhalla：起點、終點、途經地點和沿途充電站的座標。</dd>
+    <dt>天氣和地形</dt><dd><a href="https://open-meteo.com/en/terms#privacy">Open-Meteo（瑞士）</a>：沿途各點的座標和行程時間。</dd>
+    <dt>天氣備援</dt><dd><a href="https://www.met.no/en/About-us/privacy">MET Norway（挪威）</a>和<a href="https://brightsky.dev/privacy/">Bright Sky（德國）</a>：沿途各點的座標，後者還有行程時間。</dd>
+    <dt>地形備援</dt><dd><a href="https://aws.amazon.com/privacy/">Amazon Web Services（美國）</a>：路線經過哪幾塊高度圖。再來是 Valhalla：沿途各點的座標。</dd>
+    <dt>地圖圖片</dt><dd><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap 基金會（英國）</a>：你看的是地圖哪一區。備援：<a href="https://www.bkg.bund.de/datenschutz">BKG（德國測繪機關）</a>，它可能會放一個技術用的 cookie。</dd>
+    <dt>即時空位</dt><dd>法國 <a href="https://transport.data.gouv.fr/legal">transport.data.gouv.fr</a>：下載全國的一個檔，不送地點。瑞士 <a href="https://www.admin.ch/de/rechtliches">聯邦能源局</a>：你的方案裡各充電站和備案站的充電槍編號；按「滿了或壞了」時，還有附近最多三站的。德國 <a href="https://mobidata-bw.de/pages/datenschutz">MobiData BW</a>：這些站的座標。</dd>
+    <dt>價格和充電站清單</dt><dd>隨本網站的檔案一起下載，瀏覽器不會為此問其他服務。</dd>
+    <dt>使用次數</dt><dd><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>（營運者在愛爾蘭，伺服器在芬蘭和德國）：只送出「開了 App」「規劃好一趟」「找不到地點」「找不到車款」「沒有可行方案」「哪種錯誤」這類記號，不含地點、車款，也不含你輸入的文字。每種記號每天按瀏覽器、作業系統、語言、國家分別加總，彼此無法對應。為了不重複計算同一位訪客，IP 位址和完整的瀏覽器識別字串最多保留 8 小時，不會放進統計。</dd>
+    <dt>你傳送的行程</dt><dd>只有在你按「匿名傳送」時，才會送到 GoatCounter：車款、約略的距離、車速、天氣、總爬升、載重、車頂和車後載的東西、拖車的大約重量、設定、出發時預計的充電次數、電池健康度和電量、電耗、月份和 App 版本，用來改進預測。不含姓名、郵件地址、地點、確切日期和金額。GoatCounter 會在這筆行程旁記下收到的時間（到小時），以及國家、語言、瀏覽器和系統；IP 位址的處理和計算次數時相同。只要對改進預測有用，我們就會保留。沒有人能從中看出是誰的行程，所以之後只有在你提供送出的那一行時，我們才能找到並刪除它。每種記號每天的次數，以及你傳送的行程和收到的時間，我們每天會複製一份，存在 GitHub 上只有我們看得到的地方；刪除時兩邊一起刪。</dd>
+  </dl>
+  <p>只有你點導航時，要去的地點才會交給 <a href="https://policies.google.com/privacy">Google 地圖</a>；整趟導航還包括起點和所有停靠點。你分享的連結含有這趟的地點和部分設定（例如約多久停一次、人數和行李、沿途想避開或偏好的業者），拿到連結的人都看得到。你做成圖片傳出或存下的行程，會看到起點、途經地點、終點、路線地圖、車款和費用；地名和地圖可以先關掉。App 裡的其他連結會打開別人的網站，適用對方的規定。</p>
+  <h2>網站放在哪裡</h2>
+  <p>本網站放在 GitHub Pages。GitHub（美國）會為了安全<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">記錄並保存訪客的 IP 位址</a>，詳見 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 的隱私說明</a>。我們看不到這些紀錄。</p>
+  <h2>歐盟以外</h2>
+  <p>有些服務在歐盟以外，或可能在歐盟以外處理資料：GitHub、Amazon 和 Google 在美國；OpenStreetMap 基金會在英國，圖片伺服器遍布全球；Open-Meteo 和瑞士聯邦能源局在瑞士；MET Norway 在挪威。其他服務也可能使用歐盟以外的伺服器。</p>
+  <h2>Cookie、廣告和追蹤</h2>
+  <p>VoltMatch 自己不放 cookie，沒有廣告，也不追蹤你。使用次數的統計不用 cookie，也不能連到你。我們所知唯一可能出現的 cookie，來自上面提到的備援地圖。</p>
+  <p class="count" hidden><button type="button" data-off="不要計算我" data-on="再次計算我">不要計算我</button> <span role="status" data-said="這個瀏覽器不會被計算。"></span></p>
+  <h2>你寫信給我們時</h2>
+  <p>我們會收到你的郵件地址和信件內容，只用來回覆你，或處理你傳來的內容。你從 App 回報問題時，會先看到附上的文字，按下傳送才會寄出。回報包含你寫的話、App 版本、語言、瀏覽器和系統名稱；從充電站回報時，還有那一站的名稱、位置和編號。最後一封信之後最多保留 12 個月，然後刪除。郵件會經過郵件公司，它們可能在歐盟以外。</p>
+  <h2>法律依據</h2>
+  <p>我們依據正當利益（GDPR 第 6 條第 1 項 f 款）：提供你打開的 App、知道它被使用幾次以便決定何時需要擴充、改進預測，以及回覆來信。你沒有義務提供任何資料，但沒有地點就無法規劃行程。</p>
+  <h2>你的權利</h2>
+  <p>你可以要求查看、更正、刪除或限制使用我們手上關於你的資料，也可以反對我們使用。寫信給我們就行。我們手上只有你寄來的信，以及無法連到任何人的匿名行程和使用次數；你可以用上面的按鈕退出計算。存在裝置上的資料，你可以自己查看和刪除。其他服務的紀錄，請直接向它們提出。</p>
+  <p>你也可以向比利時資料保護局申訴：<a href="https://www.dataprotectionauthority.be/">Data Protection Authority</a>，Drukpersstraat 35 / Rue de la Presse 35, 1000 Brussels，<a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>，+32 2 274 48 00。</p>
+  <p class="date">本文日期：2026 年 12 月 25 日</p>
+  <p><a class="back" href="./">回到 VoltMatch</a></p>
+</section>
+<section id="en" lang="en">
+  <h1>Privacy</h1>
+  <p class="lead">No account, no advertising, no tracking; we only count how often the app is used. Your trips stay on your own device, and we receive one only if you choose to send it. To plan a route, your browser asks other services directly, and they see the places you look for and the route.</p>
+  <h2>Who is responsible</h2>
+  <p>Forge Factory Studio, a private, non-commercial project in Belgium. Contact: <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a></p>
+  <h2>What stays on your device</h2>
+  <p>Your browser keeps the following, only to make the app work:</p>
+  <ul>
+    <li>your language, car and settings, also how often you stop, how many people and bags you take, what is on the car and the charging networks you avoid or prefer, and the prices and subscriptions you entered</li>
+    <li>the last start, destination and places on the way, with their coordinates</li>
+    <li>saved routes</li>
+    <li>trip records: date, places, car, temperature, battery levels, and what you fill in yourself, such as consumption and cost; for a trip you sent, also the line that was sent. A record only begins when you tap “Start trip” or “Note trip”, or enter a level at a stop; you can stop it at any time, and without an answer it is deleted after 7 days, unless you entered levels</li>
+    <li>your last plan, and the weather and heights along your routes</li>
+    <li>small notes, such as that you closed the install message, or do not want to be counted</li>
+    <li>a copy of the app’s files, so that it opens without a connection; it holds nothing about you</li>
+  </ul>
+  <p>To erase it: open “How accurate? My data”, press “Delete everything” and press once more to confirm. The copy of the app’s files and the choice not to be counted stay; clearing this site’s data in your browser removes them too. Backups you downloaded, links you shared and pictures you sent or saved are not erased.</p>
+  <h2>Which services your browser asks</h2>
+  <p>Each service below sees your IP address and the usual browser details, as with any website you open, and may see that the request came from VoltMatch. They keep records under their own rules; each name links to its own privacy page. A “reserve” is asked only when the service before it does not answer.</p>
+  <dl>
+    <dt>Place search</dt><dd><a href="https://www.komoot.com/privacy">Photon (komoot, Germany)</a>: what you type in a place box, sent while you type from the third character on, and sometimes the language of the app. Reserve: Open-Meteo.</dd>
+    <dt>Route</dt><dd><a href="https://www.fossgis.de/datenschutzerklärung">the route servers of FOSSGIS (Germany)</a>, OSRM and as reserve Valhalla: the coordinates of start, destination, places on the way and chargers near the route.</dd>
+    <dt>Weather and terrain</dt><dd><a href="https://open-meteo.com/en/terms#privacy">Open-Meteo (Switzerland)</a>: the coordinates of points along the route and the hours of the trip.</dd>
+    <dt>Weather, reserve</dt><dd><a href="https://www.met.no/en/About-us/privacy">MET Norway (Norway)</a> and <a href="https://brightsky.dev/privacy/">Bright Sky (Germany)</a>: the coordinates of points along the route, and for the second also the hours of the trip.</dd>
+    <dt>Terrain, reserve</dt><dd><a href="https://aws.amazon.com/privacy/">Amazon Web Services (USA)</a>: which squares of a height map the route crosses. After that Valhalla: the coordinates of points along the route.</dd>
+    <dt>Map pictures</dt><dd><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation (United Kingdom)</a>: which part of the map you look at. Reserve: <a href="https://www.bkg.bund.de/datenschutz">BKG, the German mapping agency</a>, which may set a technical cookie.</dd>
+    <dt>Free chargers right now</dt><dd>France, <a href="https://transport.data.gouv.fr/legal">transport.data.gouv.fr</a>: one file for the whole country, no place is sent. Switzerland, <a href="https://www.admin.ch/de/rechtliches">Federal Office of Energy</a>: the numbers of the plugs at the stops of your plan and their plan B, and at up to three chargers nearby when you press “Full or broken”. Germany, <a href="https://mobidata-bw.de/pages/datenschutz">MobiData BW</a>: the coordinates of those stops.</dd>
+    <dt>Prices and charger list</dt><dd>these come as files with this website; your browser asks no other service for them.</dd>
+    <dt>Number of uses</dt><dd><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> (run from Ireland, servers in Finland and Germany): only marks such as “app opened”, “trip planned”, “place not found”, “car not found”, “no plan possible” or the kind of error. No place, no car and nothing you typed. For each mark it keeps daily totals by browser, system, language and country, with no link between them. So as not to count a visitor twice, it keeps the IP address and the browser’s full identification for at most 8 hours, and not in the statistics.</dd>
+    <dt>A trip you send</dt><dd>Only when you tap “Send anonymously” does GoatCounter receive the car, rough distance, speeds, weather, climbs, load, what is on the roof and behind the car, the rough weight of a trailer, settings, the number of charging stops planned at departure, battery health and levels, consumption, the month and the app version, to improve the forecast. No name, mail address, places, exact date or amounts. Beside the trip GoatCounter notes the hour it arrived, and the country, language, browser and system; the IP address is treated as for the number of uses. We keep it as long as it helps the forecast. Nobody can tell from it whose trip it was, so we can find and delete it later only if you give us the exact line that was sent. Once a day we copy the daily number of each mark, and the trips sent with the hour they arrived, to a place on GitHub that only we can see; a deleted trip is deleted there too.</dd>
+  </dl>
+  <p>Only when you tap navigation does the place you are going to reach <a href="https://policies.google.com/privacy">Google Maps</a>, and for the whole trip also the start and every stop. A link you share holds the places and some settings of that trip, such as how often you stop, how many people and bags you take and the networks on the way that you avoid or prefer, and anyone who has the link can read them. A picture of a trip that you send or save shows the start, the places on the way, the destination, the route on a map, the car and the cost; you can leave out the places and the map first. Other links in the app open websites of others, under their rules.</p>
+  <h2>Where the website is kept</h2>
+  <p>This website is on GitHub Pages. GitHub (USA) <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs and stores the IP addresses of visitors</a> for security; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. We cannot see those records.</p>
+  <h2>Outside the EU</h2>
+  <p>Some services are outside the EU or may process data there: GitHub, Amazon and Google in the USA; the OpenStreetMap Foundation in the United Kingdom, with picture servers worldwide; Open-Meteo and the Swiss Federal Office of Energy in Switzerland; MET Norway in Norway. The others may use servers outside the EU too.</p>
+  <h2>Cookies, advertising and tracking</h2>
+  <p>VoltMatch itself sets no cookies, shows no advertising and does not track you. The count of uses needs no cookies and cannot be linked to you. The only cookie we know of can come from the reserve map named above.</p>
+  <p class="count" hidden><button type="button" data-off="Do not count me" data-on="Count me again">Do not count me</button> <span role="status" data-said="This browser is not counted."></span></p>
+  <h2>When you write to us</h2>
+  <p>We receive your mail address and what you write, and use them only to answer you or for what you sent them for. When you report a problem from the app, you see the text first, and it leaves only when you press send. A report holds your words, the app version, language, and the names of browser and system; from a charger also its name, position and number. We delete them at most 12 months after the last message. The mail passes through mail companies that may be outside the EU.</p>
+  <h2>Legal basis</h2>
+  <p>Our legitimate interest (GDPR Article 6(1)(f)) in providing the app you open, in knowing how often it is used so that we can add capacity in time, in improving the forecast with trips you send, and in answering mail. You do not have to give us anything, but without places no trip can be planned.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct, delete or restrict what we hold about you, and object to our use of it. Just write to us. All we hold is the mail you sent, and anonymous trips and numbers of uses that cannot be linked to anyone; the button above takes you out of the count. What is on your device you can see and delete yourself. For the records of the other services, please ask them.</p>
+  <p>You can also complain to the Belgian <a href="https://www.dataprotectionauthority.be/">Data Protection Authority</a>, Drukpersstraat 35 / Rue de la Presse 35, 1000 Brussels, <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>, +32 2 274 48 00.</p>
+  <p class="date">Date of this text: 25 December 2026</p>
+  <p><a class="back" href="./">Back to VoltMatch</a></p>
+</section>
+<section id="fr" lang="fr">
+  <h1>Vie privée</h1>
+  <p class="lead">Pas de compte, pas de publicité, pas de suivi ; nous comptons seulement combien de fois l’appli est utilisée. Vos trajets restent sur votre appareil ; nous n’en recevons un que si vous choisissez de l’envoyer. Pour calculer un itinéraire, votre navigateur interroge directement d’autres services, qui voient les lieux recherchés et l’itinéraire.</p>
+  <h2>Qui est responsable</h2>
+  <p>Forge Factory Studio, un projet privé et non commercial en Belgique. Contact : <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a></p>
+  <h2>Ce qui reste sur votre appareil</h2>
+  <p>Votre navigateur conserve ceci, uniquement pour faire fonctionner l’appli :</p>
+  <ul>
+    <li>la langue, la voiture, les réglages, dont la fréquence de vos arrêts, le nombre de personnes, les bagages, ce que porte la voiture et les réseaux de recharge que vous évitez ou préférez, et les prix et abonnements que vous avez saisis</li>
+    <li>les derniers lieux de départ, d’arrivée et de passage, avec leurs coordonnées</li>
+    <li>les itinéraires enregistrés</li>
+    <li>les trajets notés : date, lieux, voiture, température, niveaux de batterie, et ce que vous saisissez vous-même, comme la consommation et le coût ; pour un trajet envoyé, aussi la ligne envoyée. Un relevé ne commence que si vous touchez « Partir » ou « Noter », ou saisissez un niveau à un arrêt ; vous pouvez l’arrêter à tout moment, et sans réponse il est effacé après 7 jours, sauf si vous avez saisi des niveaux</li>
+    <li>votre dernier plan, ainsi que la météo et l’altitude le long de vos itinéraires</li>
+    <li>de petites notes, par exemple que vous avez fermé le message d’installation, ou que vous ne voulez pas être compté</li>
+    <li>une copie des fichiers de l’appli, pour l’ouvrir sans connexion ; elle ne contient rien sur vous</li>
+  </ul>
+  <p>Pour tout effacer : ouvrez « Est-ce juste ? Mes données », appuyez sur « Tout supprimer », puis encore une fois pour confirmer. La copie des fichiers de l’appli et le choix de ne pas être compté restent ; effacez les données de ce site dans votre navigateur pour les supprimer aussi. Les sauvegardes téléchargées, les liens partagés et les images envoyées ou enregistrées ne sont pas effacés.</p>
+  <h2>Les services que votre navigateur interroge</h2>
+  <p>Chaque service ci-dessous voit votre adresse IP et les informations habituelles du navigateur, comme tout site que vous ouvrez, et peut voir que la demande vient de VoltMatch. Il conserve ses journaux selon ses propres règles ; chaque nom mène à sa page sur la vie privée. Un service « de secours » n’est interrogé que si le précédent ne répond pas.</p>
+  <dl>
+    <dt>Recherche de lieux</dt><dd><a href="https://www.komoot.com/privacy">Photon (komoot, Allemagne)</a> : ce que vous tapez dans un champ de lieu, envoyé pendant la saisie dès le troisième caractère, et parfois la langue de l’appli. Secours : Open-Meteo.</dd>
+    <dt>Itinéraire</dt><dd><a href="https://www.fossgis.de/datenschutzerklärung">les serveurs d’itinéraires de FOSSGIS (Allemagne)</a>, OSRM et en secours Valhalla : les coordonnées du départ, de l’arrivée, des lieux de passage et de bornes près de l’itinéraire.</dd>
+    <dt>Météo et relief</dt><dd><a href="https://open-meteo.com/en/terms#privacy">Open-Meteo (Suisse)</a> : les coordonnées de points le long de l’itinéraire et les heures du trajet.</dd>
+    <dt>Météo, secours</dt><dd><a href="https://www.met.no/en/About-us/privacy">MET Norway (Norvège)</a> et <a href="https://brightsky.dev/privacy/">Bright Sky (Allemagne)</a> : les coordonnées de points le long de l’itinéraire et, pour le second, les heures du trajet.</dd>
+    <dt>Relief, secours</dt><dd><a href="https://aws.amazon.com/privacy/">Amazon Web Services (États-Unis)</a> : les carrés d’une carte d’altitude que traverse l’itinéraire. Ensuite Valhalla : les coordonnées de points le long de l’itinéraire.</dd>
+    <dt>Images de la carte</dt><dd><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation (Royaume-Uni)</a> : la partie de la carte que vous regardez. Secours : <a href="https://www.bkg.bund.de/datenschutz">BKG, l’agence cartographique allemande</a>, qui peut déposer un cookie technique.</dd>
+    <dt>Bornes libres en direct</dt><dd>France, <a href="https://transport.data.gouv.fr/legal">transport.data.gouv.fr</a> : un seul fichier pour tout le pays, aucun lieu n’est envoyé. Suisse, <a href="https://www.admin.ch/de/rechtliches">Office fédéral de l’énergie</a> : les numéros des prises aux arrêts de votre plan et de leur plan B, et de trois bornes proches au plus quand vous touchez « Occupée ou en panne ». Allemagne, <a href="https://mobidata-bw.de/pages/datenschutz">MobiData BW</a> : les coordonnées de ces arrêts.</dd>
+    <dt>Prix et liste des bornes</dt><dd>ces fichiers viennent avec ce site ; votre navigateur n’interroge aucun autre service pour cela.</dd>
+    <dt>Nombre d’utilisations</dt><dd><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> (géré depuis l’Irlande, serveurs en Finlande et en Allemagne) : seulement des signaux comme « appli ouverte », « trajet calculé », « lieu introuvable », « voiture introuvable », « aucun plan possible » ou le type d’erreur. Aucun lieu, aucune voiture, rien de ce que vous avez saisi. Pour chaque signal, il garde des totaux par jour selon le navigateur, le système, la langue et le pays, sans lien entre eux. Pour ne pas compter deux fois un visiteur, il garde l’adresse IP et l’identifiant complet du navigateur 8 heures au plus, hors des statistiques.</dd>
+    <dt>Un trajet que vous envoyez</dt><dd>GoatCounter ne le reçoit que si vous touchez « Envoyer anonymement » : la voiture, la distance approximative, les vitesses, la météo, le dénivelé, la charge, ce qui est sur le toit et derrière la voiture, le poids approximatif d’une remorque, les réglages, le nombre d’arrêts recharge prévus au départ, l’état et les niveaux de la batterie, la consommation, le mois et la version de l’appli, pour améliorer la prévision. Ni nom, ni adresse e-mail, ni lieux, ni date exacte, ni montants. À côté du trajet, GoatCounter note l’heure de réception, le pays, la langue, le navigateur et le système ; l’adresse IP est traitée comme pour le nombre d’utilisations. Nous le gardons tant qu’il aide à améliorer la prévision. Personne ne peut y voir de qui vient le trajet ; nous ne pouvons donc le retrouver et le supprimer par la suite que si vous nous donnez la ligne exacte qui a été envoyée. Une fois par jour, nous copions le nombre quotidien de chaque signal, ainsi que les trajets envoyés avec leur heure de réception, dans un espace GitHub que nous seuls pouvons voir ; un trajet supprimé l’est aussi à cet endroit.</dd>
+  </dl>
+  <p>Le lieu où vous allez n’est transmis à <a href="https://policies.google.com/privacy">Google Maps</a> que lorsque vous touchez la navigation ; pour le trajet entier, le départ et tous les arrêts aussi. Un lien partagé contient les lieux et certains réglages du trajet, comme la fréquence des arrêts, le nombre de personnes, les bagages et les réseaux en chemin que vous évitez ou préférez, lisibles par toute personne qui a le lien. L’image d’un trajet que vous envoyez ou enregistrez montre le départ, les lieux de passage, l’arrivée, la route sur une carte, la voiture et le coût ; vous pouvez d’abord retirer les lieux et la carte. Les autres liens de l’appli ouvrent des sites tiers, soumis à leurs propres règles.</p>
+  <h2>Où se trouve ce site</h2>
+  <p>Ce site est hébergé par GitHub Pages. GitHub (États-Unis) <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">enregistre et conserve l’adresse IP des visiteurs</a> pour des raisons de sécurité ; voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">la déclaration de confidentialité de GitHub</a>. Nous ne voyons pas ces journaux.</p>
+  <h2>Hors de l’UE</h2>
+  <p>Certains services se trouvent hors de l’UE ou peuvent y traiter des données : GitHub, Amazon et Google aux États-Unis ; l’OpenStreetMap Foundation au Royaume-Uni, avec des serveurs d’images dans le monde entier ; Open-Meteo et l’Office fédéral suisse de l’énergie en Suisse ; MET Norway en Norvège. Les autres peuvent aussi utiliser des serveurs hors de l’UE.</p>
+  <h2>Cookies, publicité et suivi</h2>
+  <p>VoltMatch lui-même ne dépose aucun cookie, n’affiche pas de publicité et ne vous suit pas. Le comptage des utilisations se fait sans cookie et ne permet pas de remonter jusqu’à vous. Le seul cookie que nous connaissons peut venir de la carte de secours citée plus haut.</p>
+  <p class="count" hidden><button type="button" data-off="Ne pas me compter" data-on="Me compter à nouveau">Ne pas me compter</button> <span role="status" data-said="Ce navigateur n’est pas compté."></span></p>
+  <h2>Quand vous nous écrivez</h2>
+  <p>Nous recevons votre adresse e-mail et votre message, et ne les utilisons que pour vous répondre ou traiter ce que vous envoyez. Quand vous signalez un problème depuis l’appli, vous voyez d’abord le texte, et il ne part que si vous appuyez sur envoyer. Un signalement contient votre message, la version de l’appli, la langue, le nom du navigateur et du système ; depuis une borne, aussi son nom, sa position et son numéro. Nous les supprimons au plus tard 12 mois après le dernier message. Le courrier passe par des sociétés de messagerie qui peuvent se trouver hors de l’UE.</p>
+  <h2>Base légale</h2>
+  <p>Notre intérêt légitime (RGPD, article 6, paragraphe 1, point f) à fournir l’appli que vous ouvrez, à savoir combien de fois elle est utilisée afin d’augmenter sa capacité à temps, à améliorer la prévision grâce aux trajets que vous envoyez, et à répondre au courrier. Vous n’êtes pas obligé de nous donner quoi que ce soit, mais sans lieux aucun trajet ne peut être calculé.</p>
+  <h2>Vos droits</h2>
+  <p>Vous pouvez demander à voir, corriger, supprimer ou limiter ce que nous détenons sur vous, et vous opposer à son utilisation. Il suffit de nous écrire. Nous ne détenons que les messages que vous nous avez envoyés, ainsi que des trajets anonymes et des nombres d’utilisations qui ne renvoient à personne ; le bouton ci-dessus vous retire du comptage. Ce qui est sur votre appareil, vous pouvez le voir et le supprimer vous-même. Pour les journaux des autres services, adressez-vous à eux.</p>
+  <p>Vous pouvez aussi <a href="https://www.autoriteprotectiondonnees.be/citoyen/agir/introduire-une-plainte">introduire une plainte</a> auprès de l’Autorité de protection des données belge, rue de la Presse 35, 1000 Bruxelles, <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>, +32 2 274 48 00.</p>
+  <p class="date">Date de ce texte : 25 décembre 2026</p>
+  <p><a class="back" href="./">Retour à VoltMatch</a></p>
+</section>
+<section id="nl" lang="nl">
+  <h1>Privacy</h1>
+  <p class="lead">Geen account, geen reclame, geen tracking; we tellen alleen hoe vaak de app wordt gebruikt. Je ritten blijven op je eigen toestel; wij krijgen er alleen een als je die zelf verstuurt. Om een route te plannen vraagt je browser rechtstreeks gegevens op bij andere diensten. Die zien welke plaatsen je zoekt en wat je route is.</p>
+  <h2>Wie is verantwoordelijk</h2>
+  <p>Forge Factory Studio, een niet-commercieel privéproject in België. Contact: <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a></p>
+  <h2>Wat op je toestel blijft</h2>
+  <p>Je browser bewaart dit, alleen om de app te laten werken:</p>
+  <ul>
+    <li>je taal, auto en instellingen, ook hoe vaak je stopt, met hoeveel mensen en bagage je rijdt, wat er op de auto zit en welke laadnetwerken je vermijdt of liever hebt, en de prijzen en abonnementen die je hebt ingevuld</li>
+    <li>het laatste vertrekpunt, de laatste bestemming en tussenpunten, met coördinaten</li>
+    <li>bewaarde routes</li>
+    <li>genoteerde ritten: datum, plaatsen, auto, temperatuur, batterijstanden, en wat je zelf invult, zoals verbruik en kosten; van een verstuurde rit ook de verstuurde regel. Vastleggen begint alleen als je op ‘Vertrekken’ of ‘Noteren’ tikt, of bij een stop een niveau invult; je kunt altijd stoppen, en zonder antwoord wordt de rit na 7 dagen gewist, tenzij je niveaus hebt ingevuld</li>
+    <li>je laatste plan, en het weer en de hoogtes langs je routes</li>
+    <li>kleine notities, bijvoorbeeld dat je de installatiemelding hebt gesloten, of niet geteld wilt worden</li>
+    <li>een kopie van de bestanden van de app, zodat die ook zonder verbinding opent; daar staat niets over jou in</li>
+  </ul>
+  <p>Alles wissen: open ‘Klopt het? Mijn gegevens’, druk op ‘Alles verwijderen’ en druk nog eens om te bevestigen. De kopie van de app-bestanden en de keuze om niet geteld te worden blijven staan; die verdwijnen als je in je browser de gegevens van deze site wist. Back-ups die je hebt gedownload, links die je hebt gedeeld en afbeeldingen die je hebt verstuurd of bewaard, worden niet gewist.</p>
+  <h2>Welke diensten je browser vraagt</h2>
+  <p>Elke dienst hieronder ziet je IP-adres en de gebruikelijke browsergegevens, net als elke website die je opent, en kan zien dat de vraag van VoltMatch komt. Ze bewaren logboeken volgens hun eigen regels; elke naam linkt naar de eigen privacypagina. Een ‘reserve’ wordt alleen gevraagd als de dienst ervoor niet antwoordt.</p>
+  <dl>
+    <dt>Plaatsen zoeken</dt><dd><a href="https://www.komoot.com/privacy">Photon (komoot, Duitsland)</a>: wat je in een plaatsvak typt, verstuurd terwijl je typt vanaf het derde teken, en soms de taal van de app. Reserve: Open-Meteo.</dd>
+    <dt>Route</dt><dd><a href="https://www.fossgis.de/datenschutzerklärung">de routeservers van FOSSGIS (Duitsland)</a>, OSRM en als reserve Valhalla: de coördinaten van vertrekpunt, bestemming, tussenpunten en laders bij de route.</dd>
+    <dt>Weer en hoogte</dt><dd><a href="https://open-meteo.com/en/terms#privacy">Open-Meteo (Zwitserland)</a>: de coördinaten van punten langs de route en de uren van de rit.</dd>
+    <dt>Weer, reserve</dt><dd><a href="https://www.met.no/en/About-us/privacy">MET Norway (Noorwegen)</a> en <a href="https://brightsky.dev/privacy/">Bright Sky (Duitsland)</a>: de coördinaten van punten langs de route, en bij de tweede ook de uren van de rit.</dd>
+    <dt>Hoogte, reserve</dt><dd><a href="https://aws.amazon.com/privacy/">Amazon Web Services (VS)</a>: welke vakken van een hoogtekaart de route kruist. Daarna Valhalla: de coördinaten van punten langs de route.</dd>
+    <dt>Kaartbeelden</dt><dd><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation (Verenigd Koninkrijk)</a>: welk deel van de kaart je bekijkt. Reserve: <a href="https://www.bkg.bund.de/datenschutz">BKG, het Duitse karteringsbureau</a>, dat een technische cookie kan plaatsen.</dd>
+    <dt>Vrije laders op dit moment</dt><dd>Frankrijk, <a href="https://transport.data.gouv.fr/legal">transport.data.gouv.fr</a>: één bestand voor het hele land, er wordt geen plaats verstuurd. Zwitserland, <a href="https://www.admin.ch/de/rechtliches">Bundesamt für Energie</a>: de nummers van de laadpunten bij de stops van je plan en hun plan B, en bij hooguit drie laders in de buurt als je op “Bezet of defect” drukt. Duitsland, <a href="https://mobidata-bw.de/pages/datenschutz">MobiData BW</a>: de coördinaten van die stops.</dd>
+    <dt>Prijzen en laderlijst</dt><dd>die komen als bestanden met deze website mee; je browser vraagt er geen andere dienst voor.</dd>
+    <dt>Aantal keren gebruikt</dt><dd><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> (beheerd vanuit Ierland, servers in Finland en Duitsland): alleen korte meldingen zoals ‘app geopend’, ‘rit gepland’, ‘plaats niet gevonden’, ‘auto niet gevonden’, ‘geen plan mogelijk’ of het soort fout. Geen plaats, geen auto en niets van wat je typte. Per melding bewaart het dagtotalen per browser, systeem, taal en land, zonder verband ertussen. Om een bezoeker niet dubbel te tellen, bewaart het het IP-adres en de volledige browseraanduiding hoogstens 8 uur, en niet in de statistieken.</dd>
+    <dt>Een rit die je verstuurt</dt><dd>Alleen als je op ‘Anoniem versturen’ tikt, krijgt GoatCounter de auto, de afstand bij benadering, snelheden, weer, klimmen, belading, wat op het dak en achter de auto zit, het gewicht van een aanhanger bij benadering, instellingen, het aantal laadstops gepland bij vertrek, de conditie en standen van de batterij, het verbruik, de maand en de app-versie, om de voorspelling te verbeteren. Geen naam, mailadres, plaatsen, exacte datum of bedragen. Bij de rit noteert GoatCounter het uur van ontvangst, het land, de taal, de browser en het systeem; met het IP-adres gebeurt hetzelfde als bij het aantal keren gebruikt. We bewaren de rit zolang die de voorspelling helpt. Niemand kan eruit opmaken van wie de rit was, dus we kunnen hem later alleen terugvinden en wissen als je ons precies de verstuurde regel geeft. Eén keer per dag kopiëren we het dagaantal van elke melding, en de verstuurde ritten met het uur van ontvangst, naar een plek op GitHub die alleen wij kunnen zien; een gewiste rit wissen we ook daar.</dd>
+  </dl>
+  <p>Alleen als je op navigatie tikt, gaat de plaats waar je heen rijdt naar <a href="https://policies.google.com/privacy">Google Maps</a>, en voor de hele rit ook het vertrekpunt en alle stops. Een link die je deelt bevat de plaatsen en enkele instellingen van die rit, zoals hoe vaak je stopt, met hoeveel mensen en bagage je rijdt en welke netwerken onderweg je vermijdt of liever hebt; iedereen met de link kan ze lezen. Een afbeelding van een rit die je verstuurt of bewaart, toont het vertrekpunt, de plaatsen onderweg, de bestemming, de route op een kaart, de auto en de kosten; je kunt de plaatsen en de kaart eerst weglaten. Andere links in de app openen websites van anderen, met hun eigen regels.</p>
+  <h2>Waar de website staat</h2>
+  <p>Deze website staat op GitHub Pages. GitHub (VS) <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">registreert en bewaart de IP-adressen van bezoekers</a> voor de beveiliging; zie <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">de privacyverklaring van GitHub</a>. Wij kunnen die logboeken niet zien.</p>
+  <h2>Buiten de EU</h2>
+  <p>Sommige diensten zitten buiten de EU of kunnen daar gegevens verwerken: GitHub, Amazon en Google in de VS; de OpenStreetMap Foundation in het Verenigd Koninkrijk, met beeldservers over de hele wereld; Open-Meteo en het Zwitserse Bundesamt für Energie in Zwitserland; MET Norway in Noorwegen. Ook de andere kunnen servers buiten de EU gebruiken.</p>
+  <h2>Cookies, reclame en tracking</h2>
+  <p>VoltMatch zelf plaatst geen cookies, toont geen reclame en volgt je niet. Het tellen gebeurt zonder cookies en is niet naar jou te herleiden. De enige cookie die we kennen, kan van de reservekaart hierboven komen.</p>
+  <p class="count" hidden><button type="button" data-off="Tel mij niet mee" data-on="Tel mij weer mee">Tel mij niet mee</button> <span role="status" data-said="Deze browser wordt niet geteld."></span></p>
+  <h2>Als je ons mailt</h2>
+  <p>We krijgen je mailadres en wat je schrijft, en gebruiken die alleen om je te antwoorden of voor waar je ze voor stuurde. Als je vanuit de app een probleem meldt, zie je eerst de tekst; die gaat pas weg als je op verzenden drukt. Een melding bevat je eigen woorden, de app-versie, de taal en de naam van browser en systeem; vanaf een laadstation ook de naam, plaats en het nummer daarvan. We verwijderen ze uiterlijk 12 maanden na het laatste bericht. De mail loopt via mailbedrijven die buiten de EU kunnen zitten.</p>
+  <h2>Rechtsgrond</h2>
+  <p>Ons gerechtvaardigd belang (AVG, artikel 6, lid 1, onder f) om de app te leveren die je opent, om te weten hoe vaak hij wordt gebruikt zodat we op tijd kunnen uitbreiden, om de voorspelling te verbeteren met ritten die je verstuurt, en om mail te beantwoorden. Je hoeft ons niets te geven, maar zonder plaatsen kan er geen rit worden gepland.</p>
+  <h2>Je rechten</h2>
+  <p>Je kunt vragen om in te zien, te verbeteren, te verwijderen of te beperken wat wij over je hebben, en bezwaar maken tegen het gebruik ervan. Mail ons gewoon. Wij hebben alleen de mail die je stuurde, en anonieme ritten en aantallen die naar niemand te herleiden zijn; met de knop hierboven tel je niet mee. Wat op je toestel staat, kun je zelf bekijken en verwijderen. Voor de logboeken van de andere diensten kun je bij hen terecht.</p>
+  <p>Je kunt ook <a href="https://www.gegevensbeschermingsautoriteit.be/burger/acties/klacht-indienen">een klacht indienen</a> bij de Belgische Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>, +32 2 274 48 00.</p>
+  <p class="date">Datum van deze tekst: 25 december 2026</p>
+  <p><a class="back" href="./">Terug naar VoltMatch</a></p>
+</section>
+<section id="de" lang="de">
+  <h1>Datenschutz</h1>
+  <p class="lead">Kein Konto, keine Werbung, kein Tracking; wir zählen nur, wie oft die App benutzt wird. Deine Fahrten bleiben auf deinem Gerät; wir bekommen eine nur, wenn du sie selbst sendest. Für die Routenplanung fragt dein Browser direkt andere Dienste; diese sehen, welche Orte du suchst und wie deine Route verläuft.</p>
+  <h2>Wer verantwortlich ist</h2>
+  <p>Forge Factory Studio, ein privates, nicht kommerzielles Projekt in Belgien. Kontakt: <a href="mailto:voltmatch@forge-factory-studio.com">voltmatch@forge-factory-studio.com</a></p>
+  <h2>Was auf deinem Gerät bleibt</h2>
+  <p>Dein Browser speichert Folgendes, nur damit die App funktioniert:</p>
+  <ul>
+    <li>Sprache, Auto und Einstellungen, auch wie oft du hältst, wie viele Personen und wie viel Gepäck mitfahren, was außen am Auto ist und welche Ladeanbieter du meidest oder bevorzugst, sowie die Preise und Tarife, die du eingegeben hast</li>
+    <li>den letzten Start, das letzte Ziel und Zwischenziele mit Koordinaten</li>
+    <li>gespeicherte Strecken</li>
+    <li>eingetragene Fahrten: Datum, Orte, Auto, Temperatur, Akkustände und was du selbst einträgst, etwa Verbrauch und Kosten; bei einer gesendeten Fahrt auch die gesendete Zeile. Aufgezeichnet wird nur, wenn du auf „Losfahren“ oder „Vormerken“ tippst oder an einem Stopp einen Akkustand eingibst; du kannst jederzeit beenden, und ohne Antwort wird die Aufzeichnung nach 7 Tagen gelöscht, außer du hast Stände eingegeben</li>
+    <li>deinen letzten Plan sowie Wetter und Höhen entlang deiner Strecken</li>
+    <li>kleine Merker, zum Beispiel dass du den Installationshinweis geschlossen hast oder nicht gezählt werden möchtest</li>
+    <li>eine Kopie der App-Dateien, damit sie ohne Verbindung öffnet; darin steht nichts über dich</li>
+  </ul>
+  <p>So löschst du alles: Öffne „Stimmt es? Meine Daten“, drücke „Alles löschen“ und zur Bestätigung noch einmal. Die Kopie der App-Dateien und die Wahl, nicht gezählt zu werden, bleiben; sie verschwinden, wenn du im Browser die Daten dieser Website löschst. Heruntergeladene Sicherungen, geteilte Links und gesendete oder gespeicherte Bilder werden nicht gelöscht.</p>
+  <h2>Welche Dienste dein Browser fragt</h2>
+  <p>Jeder Dienst unten sieht deine IP-Adresse und die üblichen Browserangaben, wie jede Website, die du öffnest, und kann sehen, dass die Anfrage von VoltMatch kommt. Die Dienste speichern Protokolle nach eigenen Regeln; jeder Name führt zur Datenschutzseite des Dienstes. Ein „Ersatz“ wird nur gefragt, wenn der Dienst davor nicht antwortet.</p>
+  <dl>
+    <dt>Ortssuche</dt><dd><a href="https://www.komoot.com/privacy">Photon (komoot, Deutschland)</a>: was du in ein Ortsfeld tippst, gesendet beim Tippen ab dem dritten Zeichen, und manchmal die Sprache der App. Ersatz: Open-Meteo.</dd>
+    <dt>Route</dt><dd><a href="https://www.fossgis.de/datenschutzerklärung">die Routenserver von FOSSGIS (Deutschland)</a>, OSRM und als Ersatz Valhalla: die Koordinaten von Start, Ziel, Zwischenzielen und Ladestationen nahe der Route.</dd>
+    <dt>Wetter und Höhe</dt><dd><a href="https://open-meteo.com/en/terms#privacy">Open-Meteo (Schweiz)</a>: die Koordinaten von Punkten entlang der Route und die Stunden der Fahrt.</dd>
+    <dt>Wetter, Ersatz</dt><dd><a href="https://www.met.no/en/About-us/privacy">MET Norway (Norwegen)</a> und <a href="https://brightsky.dev/privacy/">Bright Sky (Deutschland)</a>: die Koordinaten von Punkten entlang der Route, beim zweiten auch die Stunden der Fahrt.</dd>
+    <dt>Höhe, Ersatz</dt><dd><a href="https://aws.amazon.com/privacy/">Amazon Web Services (USA)</a>: welche Felder einer Höhenkarte die Route kreuzt. Danach Valhalla: die Koordinaten von Punkten entlang der Route.</dd>
+    <dt>Kartenbilder</dt><dd><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation (Vereinigtes Königreich)</a>: welchen Teil der Karte du ansiehst. Ersatz: <a href="https://www.bkg.bund.de/datenschutz">BKG, das Bundesamt für Kartographie und Geodäsie</a>, das ein technisches Cookie setzen kann.</dd>
+    <dt>Freie Ladepunkte in Echtzeit</dt><dd>Frankreich, <a href="https://transport.data.gouv.fr/legal">transport.data.gouv.fr</a>: eine Datei für das ganze Land, kein Ort wird gesendet. Schweiz, <a href="https://www.admin.ch/de/rechtliches">Bundesamt für Energie</a>: die Nummern der Ladepunkte an den Stopps deines Plans und ihres Plans B, dazu an höchstens drei Säulen in der Nähe, wenn du „Belegt oder defekt“ drückst. Deutschland, <a href="https://mobidata-bw.de/pages/datenschutz">MobiData BW</a>: die Koordinaten dieser Stopps.</dd>
+    <dt>Preise und Liste der Lader</dt><dd>sie kommen als Dateien mit dieser Website; dein Browser fragt dafür keinen anderen Dienst.</dd>
+    <dt>Anzahl der Nutzungen</dt><dd><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> (von Irland aus betrieben, Server in Finnland und Deutschland): nur kurze Meldungen wie „App geöffnet“, „Fahrt geplant“, „Ort nicht gefunden“, „Auto nicht gefunden“, „kein Plan möglich“ oder die Art des Fehlers. Kein Ort, kein Auto und nichts, was du eingetippt hast. Zu jeder Meldung speichert es Tagessummen nach Browser, System, Sprache und Land, ohne Verbindung untereinander. Um einen Besucher nicht doppelt zu zählen, behält es IP-Adresse und vollständige Browserkennung höchstens 8 Stunden, und nicht in der Statistik.</dd>
+    <dt>Eine Fahrt, die du sendest</dt><dd>Nur wenn du auf „Anonym senden“ tippst, erhält GoatCounter Auto, ungefähre Strecke, Geschwindigkeiten, Wetter, Anstiege, Beladung, was auf dem Dach und hinter dem Auto ist, ungefähres Gewicht eines Anhängers, Einstellungen, Zahl der bei Abfahrt geplanten Ladestopps, Zustand und Stände des Akkus, Verbrauch, Monat und App-Version, um die Prognose zu verbessern. Kein Name, keine Mailadresse, keine Orte, kein genaues Datum, keine Beträge. Neben der Fahrt notiert GoatCounter die Stunde des Eingangs, Land, Sprache, Browser und System; die IP-Adresse wird wie bei der Anzahl der Nutzungen behandelt. Wir behalten die Fahrt, solange sie der Prognose hilft. Niemand kann daraus erkennen, wessen Fahrt es war; deshalb können wir sie später nur finden und löschen, wenn du uns genau die gesendete Zeile gibst. Einmal am Tag kopieren wir die Tageszahl jeder Meldung und die gesendeten Fahrten mit der Stunde des Eingangs an einen Ort bei GitHub, den nur wir sehen können; eine gelöschte Fahrt löschen wir auch dort.</dd>
+  </dl>
+  <p>Nur wenn du auf Navigation tippst, geht der Ort, zu dem du fährst, an <a href="https://policies.google.com/privacy">Google Maps</a>, bei der ganzen Fahrt auch Start und alle Stopps. Ein geteilter Link enthält die Orte und einige Einstellungen der Fahrt, etwa wie oft du hältst, wie viele Personen und wie viel Gepäck mitfahren und welche Anbieter unterwegs du meidest oder bevorzugst; jeder mit dem Link kann sie lesen. Ein Bild einer Fahrt, das du sendest oder speicherst, zeigt Start, Orte unterwegs, Ziel, die Route auf einer Karte, Auto und Kosten; Orte und Karte kannst du vorher weglassen. Andere Links in der App öffnen fremde Websites mit eigenen Regeln.</p>
+  <h2>Wo die Website liegt</h2>
+  <p>Diese Website liegt bei GitHub Pages. GitHub (USA) <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">protokolliert und speichert die IP-Adressen der Besucher</a> aus Sicherheitsgründen; siehe <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">die Datenschutzerklärung von GitHub</a>. Wir können diese Protokolle nicht sehen.</p>
+  <h2>Außerhalb der EU</h2>
+  <p>Einige Dienste sitzen außerhalb der EU oder können Daten dort verarbeiten: GitHub, Amazon und Google in den USA; die OpenStreetMap Foundation im Vereinigten Königreich, mit Bildservern weltweit; Open-Meteo und das Schweizer Bundesamt für Energie in der Schweiz; MET Norway in Norwegen. Auch die anderen können Server außerhalb der EU nutzen.</p>
+  <h2>Cookies, Werbung und Tracking</h2>
+  <p>VoltMatch selbst setzt keine Cookies, zeigt keine Werbung und verfolgt dich nicht. Das Zählen kommt ohne Cookies aus und lässt sich nicht auf dich zurückführen. Das einzige uns bekannte Cookie kann von der oben genannten Ersatzkarte kommen.</p>
+  <p class="count" hidden><button type="button" data-off="Mich nicht zählen" data-on="Mich wieder zählen">Mich nicht zählen</button> <span role="status" data-said="Dieser Browser wird nicht gezählt."></span></p>
+  <h2>Wenn du uns schreibst</h2>
+  <p>Wir erhalten deine Mailadresse und deinen Text und nutzen beides nur, um dir zu antworten, oder wofür du es geschickt hast. Wenn du aus der App ein Problem meldest, siehst du zuerst den Text; er geht erst raus, wenn du auf Senden drückst. Eine Meldung enthält deine Worte, App-Version, Sprache und den Namen von Browser und System; von einem Ladestandort aus auch dessen Name, Lage und Nummer. Wir löschen es spätestens 12 Monate nach der letzten Nachricht. Die Mail läuft über Mailfirmen, die außerhalb der EU sitzen können.</p>
+  <h2>Rechtsgrundlage</h2>
+  <p>Unser berechtigtes Interesse (DSGVO, Artikel 6 Absatz 1 Buchstabe f), die App bereitzustellen, die du öffnest, zu wissen, wie oft sie benutzt wird, damit wir sie rechtzeitig ausbauen können, die Prognose mit gesendeten Fahrten zu verbessern, und Mails zu beantworten. Du musst uns nichts geben, aber ohne Orte lässt sich keine Fahrt planen.</p>
+  <h2>Deine Rechte</h2>
+  <p>Du kannst verlangen, dass wir dir zeigen, was wir über dich haben, es berichtigen, löschen oder nur eingeschränkt nutzen, und du kannst der Nutzung widersprechen. Schreib uns einfach. Wir haben nur die Mails, die du geschickt hast, sowie anonyme Fahrten und Nutzungszahlen, die sich niemandem zuordnen lassen; mit dem Knopf oben wirst du nicht mitgezählt. Was auf deinem Gerät liegt, kannst du selbst ansehen und löschen. Wegen der Protokolle der anderen Dienste wende dich bitte an diese.</p>
+  <p>Du kannst dich auch bei der belgischen <a href="https://www.datenschutzbehorde.be/">Datenschutzbehörde</a> beschweren: Drukpersstraat 35 / Rue de la Presse 35, 1000 Brüssel, <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>, +32 2 274 48 00.</p>
+  <p class="date">Stand dieses Textes: 25. Dezember 2026</p>
+  <p><a class="back" href="./">Zurück zu VoltMatch</a></p>
+</section>
+</main>
+<script>
+  // The choice not to be counted; src/services/count.ts reads it.
+  (() => {
+    const lines = document.querySelectorAll('.count'), off = () => localStorage.getItem('nocount') !== null
+    const show = () => lines.forEach((line) => {
+      const button = line.querySelector('button'), said = line.querySelector('span')
+      line.hidden = false; button.textContent = off() ? button.dataset.on : button.dataset.off; said.textContent = off() ? said.dataset.said : ''
+    })
+    try { show() } catch { return }
+    lines.forEach((line) => line.querySelector('button').addEventListener('click', () => { if (off()) localStorage.removeItem('nocount'); else localStorage.setItem('nocount', '1'); show() }))
+  })();
+  // Shows one language: the one in the address, else the one of the app, else the one of the browser. Without this script all five stand below each other.
+  (function () {
+    var all = [].slice.call(document.querySelectorAll('section')), links = [].slice.call(document.querySelectorAll('nav a'))
+    var codes = all.map(function (s) { return s.id })
+    function wanted() {
+      var saved = null
+      try { saved = localStorage.getItem('language') } catch (e) { /* storage is blocked */ }
+      var asked = [location.hash.slice(1), saved].concat([].slice.call(navigator.languages || []).map(function (l) { return /^zh/i.test(l) ? 'zh-Hant' : l.slice(0, 2).toLowerCase() }))
+      return asked.filter(function (l) { return codes.indexOf(l) >= 0 })[0] || 'en'
+    }
+    function show() {
+      var now = wanted()
+      all.forEach(function (s) { s.hidden = s.id !== now })
+      links.forEach(function (a) { if (a.hash === '#' + now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') })
+      document.documentElement.lang = now
+      document.title = 'VoltMatch: ' + document.getElementById(now).querySelector('h1').textContent
+      scrollTo(0, 0)
+    }
+    links.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.replace(a.hash) }) })
+    addEventListener('hashchange', show); addEventListener('load', function () { scrollTo(0, 0) })
+    show()
+  })()
+</script>
+</body>
+</html>
